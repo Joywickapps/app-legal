@@ -4,6 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<script>
+{
+ const theme=new URLSearchParams(location.search).get('theme');
+ if(theme==='light'||theme==='dark')document.documentElement.dataset.theme=theme;
+}
+</script>
+<style id="print-palette">
+/* Match the App's print palette and paper textures. */
+:root{
+ color-scheme:light;--paper:#f1e2bf;--ink:#302219;--muted:#644b37;--line:#8c7052;--accent:#8a392a;--surface:#f8ebce;--soft:#e6d3a8;--focus:#8a392a;
+ --paper-fibres:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMjQiIGhlaWdodD0iMTUwIiB2aWV3Qm94PSIwIDAgMjI0IDE1MCI+PHBhdGggZD0iTTE3NSAyNHEzIDEgNiAwTTE3MSAxMzJxMiAyIDUgMU0xNjIgOTVxMiAyIDQgMU0xMzYgMjhxMSAyIDIgMU0xMTcgNzNxMiAyIDQgMU0xODkgMTA5cTIgMiA0IDFNMzcgMTNxMiAyIDUgMU0xMDYgMjBxMyAxIDYgME03NCA5M3ExIDIgMiAxTTE4MSAxMTFxMiAzIDQgMk0xNTEgOTRxMSAyIDIgMU0xODEgOXEyIDMgNCAyTTEzNSA1NXEzIDEgNiAwTTEwNyAxN3EyIDIgNSAxTTIgMTMxcTMgLTEgNyAtMk0xOCA1OHEyIDIgNSAxTTgzIDkxcTMgMSA2IDBNNDEgNnExIDIgMiAxTTQgNTZxMSAyIDIgMU0xODUgODBxMSAyIDIgMU01OSAxMzFxMSAyIDIgMU03OCAxMXEzIC0xIDcgLTJNNzAgNTNxMiAyIDQgMU0zNyA1NXEzIC0xIDcgLTJNMTU5IDEzcTIgMiA0IDFNMTE1IDI3cTMgMSA2IDBNMTY3IDFxMyAtMSA3IC0yTTE2NyA2MnEyIDIgNSAxTTExNCAzNHEzIC0xIDcgLTJNOTAgOHEyIDIgNSAxTTM5IDE3cTMgMSA2IDBNNDEgMTMwcTEgMiAyIDFNNjMgMTM2cTMgLTEgNyAtMk0xMjIgN3EzIDEgNiAwTTQ3IDE0MHEzIC0xIDcgLTJNMzUgNTVxMiAyIDUgMU0xNzggNDNxMiAyIDQgMU0xNDkgMTM0cTMgMSA2IDBNMTc2IDNxMyAtMSA3IC0yTTcxIDE4cTMgMSA2IDBNMjE1IDE0cTEgMCAzIC0xTTE5NCA0NHEyIDIgNCAxTTExNSA4MXEyIDIgNSAxTTUwIDI0cTMgLTEgNyAtMk0xMiA1NnEyIDMgNCAyTTYxIDExM3EzIDEgNiAwTTE4MCAxMjhxMyAtMSA3IC0yTTE5NCAxNDFxMyAtMSA3IC0yTTE1NCAxMXEyIDMgNCAyTTE0MCA1MXExIDIgMiAxTTc3IDJxMyAtMSA3IC0yTTE0OSAxMzJxMiAzIDQgMk04IDY3cTMgMSA2IDBNMTE0IDU3cTMgLTEgNyAtMk0xOTQgOTJxMSAwIDMgLTFNMTYzIDkzcTIgMiA1IDFNOTYgMTI1cTIgMiA1IDFNMTE1IDQzcTEgMiAyIDFNMjA0IDIzcTMgLTEgNyAtMk0xNjcgODJxMiAyIDUgMU0xMjYgMzdxMiAyIDUgMU0xODggODFxMiAyIDQgMU0xNTMgMjNxMiAyIDQgMU0xOTAgNDVxMSAwIDMgLTFNMTgyIDk1cTEgMiAyIDFNNTEgNDNxMSAwIDMgLTFNNjAgODJxMiAzIDQgMk0yMCA0NHEyIDMgNCAyTTE2MCAyOHEzIC0xIDcgLTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzc3NTUzOCIgc3Ryb2tlLXdpZHRoPSIuNTciIG9wYWNpdHk9Ii4xOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+Cg==");
+ --paper-flecks:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTEiIGhlaWdodD0iMTU1IiB2aWV3Qm94PSIwIDAgMTkxIDE1NSI+PHBhdGggZD0iTTEyMyA1N2gwLjIyTTUgMjloMC41MU0xNDEgMWgwLjM1TTg1IDEyM2gxLjFNMjAgMTQwaDAuMjJNNzYgNTloMC43OE02NCAxNTBoMS4xTTE1IDEwN2gwLjc4TTY5IDQzaDEuMU0xNDkgOGgwLjc4TTEzOCA1M2gwLjIyTTQwIDY0aDAuNzhNMTE3IDExNmgwLjUxTTYzIDQyaDAuMjJNNDAgMTUwaDAuMjJNNjYgMTIzaDAuNTFNNDEgMzloMC4zNU0xNjcgMTQ3aDAuNzhNMTAgMjFoMC4yMk0xMzMgMzZoMC4yMk0xMzUgNjRoMS4xTTY1IDY1aDEuMU02MyA1OWgwLjc4TTczIDkyaDAuNzhNMTI2IDEyNmgwLjc4TTE1NiAxMzFoMS4xTTEzMSAxN2gxLjFNMTg0IDEyOWgwLjM1TTg0IDEyOGgwLjUxTTE2OCAxNDJoMC4yMk0xMzYgMTA5aDAuMjJNNDQgMTI4aDAuNzhNMTY1IDEwNGgwLjUxTTc1IDM3aDAuNzhNNjQgNThoMC43OE0xNjggMTE0aDAuMzVNNzUgMjVoMC43OE0xMjkgMTZoMC4zNU0zMCAyM2gwLjUxTTE2OCAxNGgwLjIyTTE0OSA3MWgwLjM1TTExIDEyOGgwLjUxTTk3IDg5aDAuMjJNMTYzIDE0MmgwLjM1TTE4NSAyMmgwLjc4TTQyIDgxaDAuNzhNNTIgODloMC43OE05MSAxMzVoMC41MU0xNjkgNTJoMS4xTTEyMyAxMDhoMC41MU0xMzMgOTJoMC4yMk0xNjcgMzdoMC43OE0xNDAgMTM2aDAuNzhNMTg0IDEzNmgwLjIyTTQ0IDE1MWgwLjIyTTQ2IDEzMGgwLjM1TTE4MCA0aDAuMzVNNTMgMTIyaDEuMU0yMCA3NGgwLjM1IiBmaWxsPSJub25lIiBzdHJva2U9IiM3NzU1MzgiIHN0cm9rZS13aWR0aD0iLjgzIiBvcGFjaXR5PSIuMjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=");
+ --dark-fibres:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMjQiIGhlaWdodD0iMTUwIiB2aWV3Qm94PSIwIDAgMjI0IDE1MCI+PHBhdGggZD0iTTE3NSAyNHEzIDEgNiAwTTE3MSAxMzJxMiAyIDUgMU0xNjIgOTVxMiAyIDQgMU0xMzYgMjhxMSAyIDIgMU0xMTcgNzNxMiAyIDQgMU0xODkgMTA5cTIgMiA0IDFNMzcgMTNxMiAyIDUgMU0xMDYgMjBxMyAxIDYgME03NCA5M3ExIDIgMiAxTTE4MSAxMTFxMiAzIDQgMk0xNTEgOTRxMSAyIDIgMU0xODEgOXEyIDMgNCAyTTEzNSA1NXEzIDEgNiAwTTEwNyAxN3EyIDIgNSAxTTIgMTMxcTMgLTEgNyAtMk0xOCA1OHEyIDIgNSAxTTgzIDkxcTMgMSA2IDBNNDEgNnExIDIgMiAxTTQgNTZxMSAyIDIgMU0xODUgODBxMSAyIDIgMU01OSAxMzFxMSAyIDIgMU03OCAxMXEzIC0xIDcgLTJNNzAgNTNxMiAyIDQgMU0zNyA1NXEzIC0xIDcgLTJNMTU5IDEzcTIgMiA0IDFNMTE1IDI3cTMgMSA2IDBNMTY3IDFxMyAtMSA3IC0yTTE2NyA2MnEyIDIgNSAxTTExNCAzNHEzIC0xIDcgLTJNOTAgOHEyIDIgNSAxTTM5IDE3cTMgMSA2IDBNNDEgMTMwcTEgMiAyIDFNNjMgMTM2cTMgLTEgNyAtMk0xMjIgN3EzIDEgNiAwTTQ3IDE0MHEzIC0xIDcgLTJNMzUgNTVxMiAyIDUgMU0xNzggNDNxMiAyIDQgMU0xNDkgMTM0cTMgMSA2IDBNMTc2IDNxMyAtMSA3IC0yTTcxIDE4cTMgMSA2IDBNMjE1IDE0cTEgMCAzIC0xTTE5NCA0NHEyIDIgNCAxTTExNSA4MXEyIDIgNSAxTTUwIDI0cTMgLTEgNyAtMk0xMiA1NnEyIDMgNCAyTTYxIDExM3EzIDEgNiAwTTE4MCAxMjhxMyAtMSA3IC0yTTE5NCAxNDFxMyAtMSA3IC0yTTE1NCAxMXEyIDMgNCAyTTE0MCA1MXExIDIgMiAxTTc3IDJxMyAtMSA3IC0yTTE0OSAxMzJxMiAzIDQgMk04IDY3cTMgMSA2IDBNMTE0IDU3cTMgLTEgNyAtMk0xOTQgOTJxMSAwIDMgLTFNMTYzIDkzcTIgMiA1IDFNOTYgMTI1cTIgMiA1IDFNMTE1IDQzcTEgMiAyIDFNMjA0IDIzcTMgLTEgNyAtMk0xNjcgODJxMiAyIDUgMU0xMjYgMzdxMiAyIDUgMU0xODggODFxMiAyIDQgMU0xNTMgMjNxMiAyIDQgMU0xOTAgNDVxMSAwIDMgLTFNMTgyIDk1cTEgMiAyIDFNNTEgNDNxMSAwIDMgLTFNNjAgODJxMiAzIDQgMk0yMCA0NHEyIDMgNCAyTTE2MCAyOHEzIC0xIDcgLTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2VkZDBhMCIgc3Ryb2tlLXdpZHRoPSIuNTciIG9wYWNpdHk9Ii4xOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+Cg==");
+ --dark-flecks:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTEiIGhlaWdodD0iMTU1IiB2aWV3Qm94PSIwIDAgMTkxIDE1NSI+PHBhdGggZD0iTTEyMyA1N2gwLjIyTTUgMjloMC41MU0xNDEgMWgwLjM1TTg1IDEyM2gxLjFNMjAgMTQwaDAuMjJNNzYgNTloMC43OE02NCAxNTBoMS4xTTE1IDEwN2gwLjc4TTY5IDQzaDEuMU0xNDkgOGgwLjc4TTEzOCA1M2gwLjIyTTQwIDY0aDAuNzhNMTE3IDExNmgwLjUxTTYzIDQyaDAuMjJNNDAgMTUwaDAuMjJNNjYgMTIzaDAuNTFNNDEgMzloMC4zNU0xNjcgMTQ3aDAuNzhNMTAgMjFoMC4yMk0xMzMgMzZoMC4yMk0xMzUgNjRoMS4xTTY1IDY1aDEuMU02MyA1OWgwLjc4TTczIDkyaDAuNzhNMTI2IDEyNmgwLjc4TTE1NiAxMzFoMS4xTTEzMSAxN2gxLjFNMTg0IDEyOWgwLjM1TTg0IDEyOGgwLjUxTTE2OCAxNDJoMC4yMk0xMzYgMTA5aDAuMjJNNDQgMTI4aDAuNzhNMTY1IDEwNGgwLjUxTTc1IDM3aDAuNzhNNjQgNThoMC43OE0xNjggMTE0aDAuMzVNNzUgMjVoMC43OE0xMjkgMTZoMC4zNU0zMCAyM2gwLjUxTTE2OCAxNGgwLjIyTTE0OSA3MWgwLjM1TTExIDEyOGgwLjUxTTk3IDg5aDAuMjJNMTYzIDE0MmgwLjM1TTE4NSAyMmgwLjc4TTQyIDgxaDAuNzhNNTIgODloMC43OE05MSAxMzVoMC41MU0xNjkgNTJoMS4xTTEyMyAxMDhoMC41MU0xMzMgOTJoMC4yMk0xNjcgMzdoMC43OE0xNDAgMTM2aDAuNzhNMTg0IDEzNmgwLjIyTTQ0IDE1MWgwLjIyTTQ2IDEzMGgwLjM1TTE4MCA0aDAuMzVNNTMgMTIyaDEuMU0yMCA3NGgwLjM1IiBmaWxsPSJub25lIiBzdHJva2U9IiNlZGQwYTAiIHN0cm9rZS13aWR0aD0iLjgzIiBvcGFjaXR5PSIuMjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=");
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){
+ color-scheme:dark;--paper:#2c251e;--ink:#f1dfba;--muted:#d0b798;--line:#ac8b69;--accent:#f2ac8b;--surface:#372d24;--soft:#46372a;--focus:#f2ac8b;
+ --paper-fibres:var(--dark-fibres);--paper-flecks:var(--dark-flecks);
+}}
+:root[data-theme="dark"]{
+ color-scheme:dark;--paper:#2c251e;--ink:#f1dfba;--muted:#d0b798;--line:#ac8b69;--accent:#f2ac8b;--surface:#372d24;--soft:#46372a;--focus:#f2ac8b;
+ --paper-fibres:var(--dark-fibres);--paper-flecks:var(--dark-flecks);
+}
+html{background-color:var(--paper);background-image:var(--paper-flecks),var(--paper-fibres);background-size:191px 155px,224px 150px}
+</style>
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="These terms apply to your use of Feltfold. The app is provided by the Feltfold development team.">
 <title>Terms of use · Feltfold</title>
@@ -271,21 +296,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </style>
 <style>
 :root{
- color-scheme:light;--paper:#f7eddb;--ink:#33271f;--muted:#695646;--line:#b49d81;
- --accent:#843b2b;--surface:#fff6e6;--soft:#ece0ca;--focus:#8a3e2c;
  /* A single pair of roles, with script-matched companions. */
  --weight-reading:400;--weight-label:600;--weight-title:650;--weight-brand:700;
  --brand:"Feltfold Print",Georgia,serif;
  --display:"Feltfold Print","Feltfold Print Arabic",Georgia,serif;
  --body:"Feltfold Text","Feltfold Text Arabic",system-ui,sans-serif;
-}
-@media(prefers-color-scheme:dark){:root:not([data-theme]){
- color-scheme:dark;--paper:#27211d;--ink:#f4e7d3;--muted:#cbbba6;--line:#816b55;
- --accent:#efb394;--surface:#332b23;--soft:#352c24;--focus:#efb394;
-}}
-:root[data-theme="dark"]{
- color-scheme:dark;--paper:#27211d;--ink:#f4e7d3;--muted:#cbbba6;--line:#816b55;
- --accent:#efb394;--surface:#332b23;--soft:#352c24;--focus:#efb394;
 }
 :is(html,[lang]):lang(zh-CN){
  --display:"Feltfold Print SC","Feltfold Print","Feltfold Print Arabic","Songti SC","Noto Serif CJK SC",serif;
@@ -308,7 +323,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  --body:"Feltfold Text Arabic","Feltfold Text","Geeza Pro",sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:var(--weight-reading) 16px/1.64 var(--body);font-synthesis:none;text-align:start}
+body{margin:0;color:var(--ink);font:var(--weight-reading) 16px/1.64 var(--body);font-synthesis:none;text-align:start}
 .wrap{width:min(46rem,100% - 2 * clamp(18px,5vw,42px));margin-inline:auto}
 header{border-block-end:1px solid var(--line)}
 .top{display:flex;gap:16px 21px;flex-wrap:wrap;align-items:center;justify-content:space-between;min-block-size:72px;padding-block:10px}
@@ -320,7 +335,7 @@ header{border-block-end:1px solid var(--line)}
 .language button,.language-close{display:inline-flex;align-items:center;justify-content:space-between;gap:7px;padding:5px 11px;border:1px solid var(--line);background:var(--surface)}
 .language button:hover,.language-close:hover,.locale-option:hover{background:var(--soft)}
 .language button svg,.locale-option svg{flex:none}
-.language-dialog{width:min(25rem,100% - 32px);max-height:min(640px,100dvh - 24px);padding:0;border:2px solid var(--line);background:var(--paper);color:var(--ink);box-shadow:4px 4px 0 #271d1599;overflow:hidden}
+.language-dialog{width:min(25rem,100% - 32px);max-height:min(640px,100dvh - 24px);padding:0;border:2px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:4px 4px 0 #271d1599;overflow:hidden}
 .language-dialog[open]{display:flex;flex-direction:column}
 .language-dialog::backdrop{background:#241b15af}
 .language-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 9px 6px 14px;padding-inline:14px 9px;background:var(--soft)}
@@ -345,7 +360,7 @@ p{margin:0;overflow-wrap:anywhere}
 .intro{font-size:clamp(16px,2.6vw,19px);padding-block-end:20px}
 section{padding-block:19px;border-block-start:1px dashed var(--line)}
 section p{max-inline-size:71ch}
-footer{background:var(--soft);padding-block:23px 30px;border-block-start:1px solid var(--line)}
+footer{background:var(--soft) var(--paper-fibres) 0 0/224px 150px;padding-block:23px 30px;border-block-start:1px solid var(--line)}
 footer .owner{font-size:14px;color:var(--muted)}
 footer a{display:inline-block;min-block-size:44px;padding-block:9px}
 [dir="rtl"] :is(h1,h2){line-height:1.36}
@@ -409,8 +424,6 @@ const normalize=value=>{
  return available.find(code=>code.split('-')[0]===prefix)||'';
 };
 let active=normalize(params.get('lang')) || 'en';
-const preferredTheme=params.get('theme');
-if(['light','dark'].includes(preferredTheme))root.dataset.theme=preferredTheme;
 const copyNodes=Object.fromEntries([...document.querySelectorAll('[data-copy]')].map(el=>[el.dataset.copy,el]));
 const picker=document.querySelector('#language');
 const pickerValue=document.querySelector('#current-language');
