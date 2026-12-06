@@ -408,7 +408,7 @@ const normalize=value=>{
  const prefix=id.split('-')[0];
  return available.find(code=>code.split('-')[0]===prefix)||'';
 };
-let active=normalize(params.get('lang')) || (navigator.languages||[navigator.language]).map(normalize).find(Boolean) || 'en';
+let active=normalize(params.get('lang')) || 'en';
 const preferredTheme=params.get('theme');
 if(['light','dark'].includes(preferredTheme))root.dataset.theme=preferredTheme;
 const copyNodes=Object.fromEntries([...document.querySelectorAll('[data-copy]')].map(el=>[el.dataset.copy,el]));
