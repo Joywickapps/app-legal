@@ -55,12 +55,6 @@
   }
   .brand { font-weight: 700; font-size: 15px; letter-spacing: 0.3px; }
   .brand span { color: var(--accent); }
-  #lang-select {
-    border: 1px solid var(--line); border-radius: 8px;
-    background: var(--card); color: var(--text);
-    padding: 5px 8px; font-size: 13px; font-family: inherit;
-    max-width: 45vw; flex-shrink: 0; cursor: pointer;
-  }
   main {
     max-width: 780px; margin: 24px auto 48px; padding: 32px 28px;
     background: var(--card); border: 1px solid var(--line); border-radius: 14px;
@@ -88,7 +82,6 @@
 <header>
   <div class="bar">
     <div class="brand"><span>Velox VPN</span> · <span id="brand-doc"></span></div>
-    <select id="lang-select" aria-label="Language"></select>
   </div>
 </header>
 
@@ -99,10 +92,9 @@
 <script>
 (function () {
   var KEY = 'vpntool-lang';
-  // 各语言文案字典：label 为下拉菜单里的母语名，html 为正文（h1 与生效日期由渲染器统一输出）
+  // 各语言文案字典：html 为正文（h1 与生效日期由渲染器统一输出）
   var I18N = {
     en: {
-      label: 'English',
       title: 'Terms of Service',
       updated: 'Effective date: December 6, 2026',
       otherLabel: 'Privacy Policy',
@@ -140,7 +132,6 @@
 <p>For questions about these terms, email: <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>`
     },
     zh: {
-      label: '简体中文',
       title: '用户协议',
       updated: '生效日期：2026 年 12 月 6 日',
       otherLabel: '隐私政策',
@@ -178,7 +169,6 @@
 <p>如对本协议有任何疑问，请发送邮件至：<a href="mailto:support@joywickapps.com">support@joywickapps.com</a>。</p>`
     },
     'zh-TW': {
-      label: '繁體中文',
       title: '使用者協議',
       updated: '生效日期：2026 年 12 月 6 日',
       otherLabel: '隱私政策',
@@ -216,7 +206,6 @@
 <p>如對本協議有任何疑問，請寄送郵件至：<a href="mailto:support@joywickapps.com">support@joywickapps.com</a>。</p>`
     },
     ja: {
-      label: '日本語',
       title: '利用規約',
       updated: '発効日：2026 年 12 月 6 日',
       otherLabel: 'プライバシーポリシー',
@@ -254,7 +243,6 @@
 <p>本規約に関するご質問は、<a href="mailto:support@joywickapps.com">support@joywickapps.com</a> までメールでお問い合わせください。</p>`
     },
     ko: {
-      label: '한국어',
       title: '이용약관',
       updated: '시행일: 2026년 12월 6일',
       otherLabel: '개인정보 처리방침',
@@ -292,7 +280,6 @@
 <p>본 약관에 대한 문의 사항은 <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>으로 이메일을 보내 주세요.</p>`
     },
     fr: {
-      label: 'Français',
       title: 'Conditions d’utilisation',
       updated: 'Date d’effet : 6 décembre 2026',
       otherLabel: 'Politique de confidentialité',
@@ -330,7 +317,6 @@
 <p>Pour toute question concernant les présentes conditions, écrivez à : <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>`
     },
     de: {
-      label: 'Deutsch',
       title: 'Nutzungsbedingungen',
       updated: 'Gültig ab: 6. Dezember 2026',
       otherLabel: 'Datenschutzerklärung',
@@ -368,7 +354,6 @@
 <p>Bei Fragen zu diesen Bedingungen schreiben Sie an: <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>`
     },
     it: {
-      label: 'Italiano',
       title: 'Termini di servizio',
       updated: 'Data di efficacia: 6 dicembre 2026',
       otherLabel: 'Informativa sulla privacy',
@@ -406,7 +391,6 @@
 <p>Per domande sui presenti termini, scrivi a: <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>`
     },
     es: {
-      label: 'Español',
       title: 'Términos de servicio',
       updated: 'Fecha de vigencia: 6 de diciembre de 2026',
       otherLabel: 'Política de privacidad',
@@ -444,7 +428,6 @@
 <p>Para preguntas sobre estos términos, escribe a: <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>`
     },
     pt: {
-      label: 'Português',
       title: 'Termos de Serviço',
       updated: 'Data de vigência: 6 de dezembro de 2026',
       otherLabel: 'Política de Privacidade',
@@ -482,7 +465,6 @@
 <p>Para dúvidas sobre estes termos, envie um e-mail para: <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>`
     },
     ru: {
-      label: 'Русский',
       title: 'Условия использования',
       updated: 'Дата вступления в силу: 6 декабря 2026 г.',
       otherLabel: 'Политика конфиденциальности',
@@ -520,7 +502,6 @@
 <p>По вопросам, касающимся настоящих условий, пишите на: <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>`
     },
     vi: {
-      label: 'Tiếng Việt',
       title: 'Điều khoản dịch vụ',
       updated: 'Ngày hiệu lực: 6 tháng 12 năm 2026',
       otherLabel: 'Chính sách bảo mật',
@@ -558,7 +539,6 @@
 <p>Nếu có thắc mắc về các điều khoản này, vui lòng gửi email tới: <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>`
     },
     ar: {
-      label: 'العربية',
       title: 'شروط الخدمة',
       updated: 'تاريخ السريان: 6 ديسمبر 2026',
       otherLabel: 'سياسة الخصوصية',
@@ -597,7 +577,6 @@
 <p>لأي استفسارات حول هذه الشروط، راسلنا على: <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>`
     },
   };
-  var ORDER = ['en', 'zh', 'zh-TW', 'fr', 'de', 'it', 'es', 'pt', 'ru', 'ja', 'ko', 'vi', 'ar'];
 
   // 归一化语言码：zh-CN/zh-Hans → zh，zh-TW/HK/MO/Hant → zh-TW，其余去地区码后查字典
   function normalize(raw) {
@@ -622,17 +601,10 @@
     return 'en';
   }
 
-  // 显式主题参数：跨页链接与地址栏改写时保留，保证 app 内主题不丢
+  // 显式主题参数：跨页链接保留，保证 app 内主题不丢
   var themeM = /[?&]theme=(dark|light)/.exec(location.search);
   var themeQs = themeM ? '&theme=' + themeM[1] : '';
   var current = detect();
-  var select = document.getElementById('lang-select');
-  ORDER.forEach(function (code) {
-    var opt = document.createElement('option');
-    opt.value = code;
-    opt.textContent = I18N[code].label;
-    select.appendChild(opt);
-  });
 
   function render() {
     var d = I18N[current];
@@ -645,17 +617,7 @@
     document.getElementById('foot').innerHTML =
       '© 2026 Velox VPN · <a href="' + d.otherHref + '?lang=' +
       encodeURIComponent(current) + themeQs + '">' + d.otherLabel + '</a>';
-    select.value = current;
   }
-
-  function setLang(code) {
-    current = code;
-    try { localStorage.setItem(KEY, code); } catch (e) {}
-    try { history.replaceState(null, '', '?lang=' + encodeURIComponent(code) + themeQs); } catch (e) {}
-    render();
-  }
-
-  select.addEventListener('change', function () { setLang(select.value); });
   render();
 })();
 </script>

@@ -55,12 +55,6 @@
   }
   .brand { font-weight: 700; font-size: 15px; letter-spacing: 0.3px; }
   .brand span { color: var(--accent); }
-  #lang-select {
-    border: 1px solid var(--line); border-radius: 8px;
-    background: var(--card); color: var(--text);
-    padding: 5px 8px; font-size: 13px; font-family: inherit;
-    max-width: 45vw; flex-shrink: 0; cursor: pointer;
-  }
   main {
     max-width: 780px; margin: 24px auto 48px; padding: 32px 28px;
     background: var(--card); border: 1px solid var(--line); border-radius: 14px;
@@ -88,7 +82,6 @@
 <header>
   <div class="bar">
     <div class="brand"><span>Velox VPN</span> · <span id="brand-doc"></span></div>
-    <select id="lang-select" aria-label="Language"></select>
   </div>
 </header>
 
@@ -99,21 +92,27 @@
 <script>
 (function () {
   var KEY = 'vpntool-lang';
-  // 各语言文案字典：label 为下拉菜单里的母语名，html 为正文（h1 与生效日期由渲染器统一输出）
+  // 各语言文案字典：html 为正文（h1 与生效日期由渲染器统一输出）
   var I18N = {
     en: {
-      label: 'English',
       title: 'Privacy Policy',
       updated: 'Effective date: December 6, 2026',
       otherLabel: 'Terms of Service',
       otherHref: 'terms.html',
       html: `
-<p>Velox VPN (the "App") is a local VPN / proxy client tool. This policy explains how the App handles your information. Core principle: <strong>all data stays on your device; we do not collect or upload any personal information.</strong> No account or sign-up is required.</p>
-<h2>1. What We Do Not Collect</h2>
+<p>Velox VPN (the "App") is a local VPN / proxy client tool. This policy explains how the App handles your information. Core principle: <strong>your nodes, subscriptions, settings and traffic stay on your device; we collect only limited, de-identified usage statistics and crash reports via Google Firebase to improve stability, and we never collect your browsing history or traffic content.</strong> No account or sign-up is required.</p>
+<h2>1. What We Collect & What We Never Collect</h2>
+<p>To keep improving stability, the App uses Google Firebase for limited analytics and crash reporting:</p>
 <ul>
-<li>No personal identity information (name, phone number, email, device identifiers, etc.).</li>
-<li>No analytics SDKs, no ad SDKs, no crash reporting.</li>
-<li>Your browsing history and traffic content are never recorded or uploaded.</li>
+<li><strong>Usage statistics (Firebase Analytics)</strong>: app-instance identifier, device model, OS version, app version, approximate region (derived from IP address), and in-app events such as session starts.</li>
+<li><strong>Crash reports (Firebase Crashlytics)</strong>: crash stack traces, device state and app version at the time of a crash.</li>
+</ul>
+<p>This data is processed by Google on our behalf (see <a href="https://policies.google.com/privacy" rel="noopener">Google's Privacy Policy</a>), contains no browsing history or traffic content, is not used for advertising and is not sold to third parties.</p>
+<p>We never collect:</p>
+<ul>
+<li>Personal identity information (name, phone number, email, etc.).</li>
+<li>Your browsing history or traffic content — never recorded or uploaded.</li>
+<li>Advertising identifiers; the App contains no ad SDKs.</li>
 </ul>
 <h2>2. Data Stored Locally</h2>
 <p>The following data is stored only in the App's private directory on your device and is removed when you uninstall the App:</p>
@@ -132,6 +131,7 @@
 <li>Fetching subscriptions from <strong>subscription servers you enter</strong> (manual updates, plus optional periodic background updates via Android WorkManager at the interval you set; can be disabled in Settings).</li>
 <li>Downloading GEO routing data from third-party sources (default: the Loyalsoldier/v2ray-rules-dat project via the jsDelivr CDN; the URL is customizable). Such third parties may receive standard request information such as your IP address, governed by their own privacy policies.</li>
 <li>In-app purchases (Pro unlock) are processed entirely by <strong>Google Play</strong>; the App only queries your purchase status from Google Play.</li>
+<li>Uploading the limited analytics and crash data described in Section 1 to <strong>Google Firebase</strong>.</li>
 </ul>
 <h2>4. Permissions</h2>
 <table>
@@ -147,28 +147,35 @@
 <li><strong>Subscription servers</strong>: configured by you; their data practices are the responsibility of their operators. Use only sources you trust.</li>
 <li><strong>GEO data sources</strong>: third-party CDNs / open-source projects, accessed only when downloading data files.</li>
 <li><strong>Google Play Billing</strong>: processes payment for the Pro unlock. We never receive or store your payment information. See <a href="https://policies.google.com/privacy" rel="noopener">Google's Privacy Policy</a>.</li>
+<li><strong>Google Firebase (Analytics &amp; Crashlytics)</strong>: processes the usage statistics and crash reports described in Section 1. See <a href="https://policies.google.com/privacy" rel="noopener">Google's Privacy Policy</a>.</li>
 <li><strong>Open-source components</strong>: see "Settings → Other → Open Source Licenses" in the App for components and their licenses.</li>
 </ul>
 <h2>6. Data Security, Retention &amp; Deletion</h2>
-<p>Data is kept in the App's private storage, protected by the Android sandbox. We operate no servers and hold no user accounts, so there is no server-side data about you. Connection logs are automatically trimmed to an in-app rolling limit. Uninstalling the App deletes all local data. You can also clear logs or delete nodes / subscriptions in the App at any time. For privacy requests or questions, contact <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>
+<p>Data is kept in the App's private storage, protected by the Android sandbox. We operate no servers and hold no user accounts; apart from the limited analytics and crash data processed by Google Firebase described in Section 1, we hold no server-side data about you. Connection logs are automatically trimmed to an in-app rolling limit. Uninstalling the App deletes all local data. You can also clear logs or delete nodes / subscriptions in the App at any time. For privacy requests or questions, contact <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>
 <h2>7. Children's Privacy</h2>
 <p>The App is a networking tool not designed for children, and it does not knowingly collect personal information from any user, including children.</p>
 <h2>8. Changes &amp; Contact</h2>
 <p>Updates to this policy will be published on this page with a revised effective date. For questions or suggestions, email: <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>`
     },
     zh: {
-      label: '简体中文',
       title: '隐私政策',
       updated: '生效日期：2026 年 12 月 6 日',
       otherLabel: '用户协议',
       otherHref: 'terms.html',
       html: `
-<p>Velox VPN（以下简称「本应用」）是一款本地 VPN / 代理客户端工具。我们深知隐私的重要性，本政策说明本应用如何处理你的信息。核心原则：<strong>所有数据仅保存在你的设备上，我们不收集、不上传任何个人信息。</strong>使用本应用无需注册账号。</p>
-<h2>一、我们不收集什么</h2>
+<p>Velox VPN（以下简称「本应用」）是一款本地 VPN / 代理客户端工具。我们深知隐私的重要性，本政策说明本应用如何处理你的信息。核心原则：<strong>你的节点、订阅、设置与流量内容仅保存在你的设备上；我们仅通过 Google Firebase 收集有限的、去标识化的使用统计与崩溃日志，用于改进应用稳定性，绝不收集你的浏览记录或流量内容。</strong>使用本应用无需注册账号。</p>
+<h2>一、我们收集什么、绝不收集什么</h2>
+<p>为持续改进稳定性，本应用使用 Google Firebase 进行有限的统计与崩溃分析：</p>
 <ul>
-<li>不收集任何个人身份信息（姓名、手机号、邮箱、设备标识符等）。</li>
-<li>无任何统计 / 分析 SDK，无广告 SDK，无崩溃数据上报。</li>
-<li>不记录、不上传你的浏览记录或流量内容。</li>
+<li><strong>使用统计（Firebase Analytics）</strong>：应用实例标识符、设备型号、系统版本、应用版本、大致地区（由 IP 地址推断）以及会话启动等应用内事件。</li>
+<li><strong>崩溃日志（Firebase Crashlytics）</strong>：崩溃时的堆栈信息、设备状态与应用版本。</li>
+</ul>
+<p>上述数据由 Google 代表我们处理（详见 <a href="https://policies.google.com/privacy" rel="noopener">Google 隐私政策</a>），不包含浏览记录或流量内容，不用于广告，也不会出售给第三方。</p>
+<p>我们绝不收集：</p>
+<ul>
+<li>任何个人身份信息（姓名、手机号、邮箱等）。</li>
+<li>你的浏览记录或流量内容，绝不记录、绝不上传。</li>
+<li>广告标识符；本应用不含任何广告 SDK。</li>
 </ul>
 <h2>二、本地存储的数据</h2>
 <p>以下数据仅存储在你设备的应用私有目录中，卸载应用即被清除：</p>
@@ -187,6 +194,7 @@
 <li>从<strong>你填写的订阅服务器</strong>拉取订阅内容（手动更新，以及通过系统 WorkManager 在后台按你设置的周期自动更新；可在设置中关闭）。</li>
 <li>从第三方源下载 GEO 路由数据（默认源为 jsDelivr CDN 上的 Loyalsoldier/v2ray-rules-dat 项目，可自定义下载地址）。下载时该第三方可能获取你的 IP 地址等常规网络请求信息，其行为受其自身隐私政策约束。</li>
 <li>应用内购买（Pro 解锁）完全由 <strong>Google Play</strong> 处理；本应用仅向 Google Play 查询你的购买状态。</li>
+<li>向 <strong>Google Firebase</strong> 上传第一章所述的有限统计与崩溃数据。</li>
 </ul>
 <h2>四、权限说明</h2>
 <table>
@@ -202,28 +210,35 @@
 <li><strong>订阅服务器</strong>：由你自行配置，其数据处理行为由该服务器运营者负责，请仅使用你信任的订阅源。</li>
 <li><strong>GEO 数据下载源</strong>：默认第三方 CDN / 开源项目，仅在下载数据文件时访问。</li>
 <li><strong>Google Play 结算</strong>：处理 Pro 解锁的支付。我们不会接收或存储你的支付信息，详见 <a href="https://policies.google.com/privacy" rel="noopener">Google 隐私政策</a>。</li>
+<li><strong>Google Firebase（Analytics / Crashlytics）</strong>：处理第一章所述的使用统计与崩溃日志，详见 <a href="https://policies.google.com/privacy" rel="noopener">Google 隐私政策</a>。</li>
 <li><strong>开源组件</strong>：本应用使用的开源组件及其许可证见应用内「设置 → 其他 → 开源许可」页面。</li>
 </ul>
 <h2>六、数据安全、保留与删除</h2>
-<p>数据保存在应用私有存储中，受 Android 系统沙箱保护。我们不运营服务器、不设用户账号，因此不存在关于你的服务端数据。连接日志按应用内滚动上限自动裁剪；卸载应用会删除全部本地数据。你也可在应用内随时清除日志或删除节点 / 订阅。如有隐私相关请求或疑问，请联系 <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>。</p>
+<p>数据保存在应用私有存储中，受 Android 系统沙箱保护。我们不运营服务器、不设用户账号；除第一章所述由 Google Firebase 处理的有限统计与崩溃数据外，我们不持有关于你的服务端数据。连接日志按应用内滚动上限自动裁剪；卸载应用会删除全部本地数据。你也可在应用内随时清除日志或删除节点 / 订阅。如有隐私相关请求或疑问，请联系 <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>。</p>
 <h2>七、儿童隐私</h2>
 <p>本应用为网络工具类应用，不面向儿童设计，也不会有意收集任何用户（包括儿童）的个人信息。</p>
 <h2>八、政策更新与联系我们</h2>
 <p>本政策如有更新将在本页公布并更新生效日期。如有疑问或建议，请发送邮件至：<a href="mailto:support@joywickapps.com">support@joywickapps.com</a>。</p>`
     },
     'zh-TW': {
-      label: '繁體中文',
       title: '隱私政策',
       updated: '生效日期：2026 年 12 月 6 日',
       otherLabel: '使用者協議',
       otherHref: 'terms.html',
       html: `
-<p>Velox VPN（以下簡稱「本應用」）是一款本地 VPN / 代理用戶端工具。我們深知隱私的重要性，本政策說明本應用如何處理你的資訊。核心原則：<strong>所有資料僅保存在你的裝置上，我們不收集、不上傳任何個人資訊。</strong>使用本應用無需註冊帳號。</p>
-<h2>一、我們不收集什麼</h2>
+<p>Velox VPN（以下簡稱「本應用」）是一款本地 VPN / 代理用戶端工具。我們深知隱私的重要性，本政策說明本應用如何處理你的資訊。核心原則：<strong>你的節點、訂閱、設定與流量內容僅保存在你的裝置上；我們僅透過 Google Firebase 收集有限的、去識別化的使用統計與當機日誌，用於改進應用穩定性，絕不收集你的瀏覽記錄或流量內容。</strong>使用本應用無需註冊帳號。</p>
+<h2>一、我們收集什麼、絕不收集什麼</h2>
+<p>為持續改進穩定性，本應用使用 Google Firebase 進行有限的統計與當機分析：</p>
 <ul>
-<li>不收集任何個人身分資訊（姓名、手機號、電子郵件、裝置識別碼等）。</li>
-<li>無任何統計 / 分析 SDK，無廣告 SDK，無當機資料回報。</li>
-<li>不記錄、不上傳你的瀏覽記錄或流量內容。</li>
+<li><strong>使用統計（Firebase Analytics）</strong>：應用實例識別碼、裝置型號、系統版本、應用版本、大致地區（由 IP 位址推斷）以及工作階段啟動等應用內事件。</li>
+<li><strong>當機日誌（Firebase Crashlytics）</strong>：當機時的堆疊資訊、裝置狀態與應用版本。</li>
+</ul>
+<p>上述資料由 Google 代表我們處理（詳見 <a href="https://policies.google.com/privacy" rel="noopener">Google 隱私政策</a>），不包含瀏覽記錄或流量內容，不用於廣告，也不會出售給第三方。</p>
+<p>我們絕不收集：</p>
+<ul>
+<li>任何個人身分資訊（姓名、手機號、電子郵件等）。</li>
+<li>你的瀏覽記錄或流量內容，絕不記錄、絕不上傳。</li>
+<li>廣告識別碼；本應用不含任何廣告 SDK。</li>
 </ul>
 <h2>二、本地儲存的資料</h2>
 <p>以下資料僅儲存在你裝置的應用私有目錄中，解除安裝應用即被清除：</p>
@@ -242,6 +257,7 @@
 <li>從<strong>你填寫的訂閱伺服器</strong>拉取訂閱內容（手動更新，以及透過系統 WorkManager 在背景按你設定的週期自動更新；可在設定中關閉）。</li>
 <li>從第三方來源下載 GEO 路由資料（預設來源為 jsDelivr CDN 上的 Loyalsoldier/v2ray-rules-dat 專案，可自訂下載網址）。下載時該第三方可能取得你的 IP 位址等常規網路請求資訊，其行為受其自身隱私政策約束。</li>
 <li>應用內購買（Pro 解鎖）完全由 <strong>Google Play</strong> 處理；本應用僅向 Google Play 查詢你的購買狀態。</li>
+<li>向 <strong>Google Firebase</strong> 上傳第一章所述的有限統計與當機資料。</li>
 </ul>
 <h2>四、權限說明</h2>
 <table>
@@ -257,28 +273,35 @@
 <li><strong>訂閱伺服器</strong>：由你自行設定，其資料處理行為由該伺服器營運者負責，請僅使用你信任的訂閱來源。</li>
 <li><strong>GEO 資料下載來源</strong>：預設第三方 CDN / 開源專案，僅在下載資料檔案時存取。</li>
 <li><strong>Google Play 結算</strong>：處理 Pro 解鎖的付款。我們不會接收或儲存你的付款資訊，詳見 <a href="https://policies.google.com/privacy" rel="noopener">Google 隱私政策</a>。</li>
+<li><strong>Google Firebase（Analytics / Crashlytics）</strong>：處理第一章所述的使用統計與當機日誌，詳見 <a href="https://policies.google.com/privacy" rel="noopener">Google 隱私政策</a>。</li>
 <li><strong>開源元件</strong>：本應用使用的開源元件及其授權條款見應用內「設定 → 其他 → 開源授權」頁面。</li>
 </ul>
 <h2>六、資料安全、保留與刪除</h2>
-<p>資料保存在應用私有儲存中，受 Android 系統沙箱保護。我們不營運伺服器、不設使用者帳號，因此不存在關於你的伺服器端資料。連線日誌按應用內滾動上限自動裁剪；解除安裝應用會刪除全部本地資料。你也可在應用內隨時清除日誌或刪除節點 / 訂閱。如有隱私相關請求或疑問，請聯絡 <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>。</p>
+<p>資料保存在應用私有儲存中，受 Android 系統沙箱保護。我們不營運伺服器、不設使用者帳號；除第一章所述由 Google Firebase 處理的有限統計與當機資料外，我們不持有關於你的伺服器端資料。連線日誌按應用內滾動上限自動裁剪；解除安裝應用會刪除全部本地資料。你也可在應用內隨時清除日誌或刪除節點 / 訂閱。如有隱私相關請求或疑問，請聯絡 <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>。</p>
 <h2>七、兒童隱私</h2>
 <p>本應用為網路工具類應用，不面向兒童設計，也不會有意收集任何使用者（包括兒童）的個人資訊。</p>
 <h2>八、政策更新與聯絡我們</h2>
 <p>本政策如有更新將在本頁公布並更新生效日期。如有疑問或建議，請發送電子郵件至：<a href="mailto:support@joywickapps.com">support@joywickapps.com</a>。</p>`
     },
     ja: {
-      label: '日本語',
       title: 'プライバシーポリシー',
       updated: '発効日：2026 年 12 月 6 日',
       otherLabel: '利用規約',
       otherHref: 'terms.html',
       html: `
-<p>Velox VPN（以下「本アプリ」）は、ローカルで動作する VPN / プロキシクライアントツールです。本ポリシーは、本アプリがあなたの情報をどのように取り扱うかを説明します。基本原則：<strong>すべてのデータはあなたの端末内にのみ保存され、個人情報を収集・アップロードすることは一切ありません。</strong>アカウント登録は不要です。</p>
-<h2>1. 収集しない情報</h2>
+<p>Velox VPN（以下「本アプリ」）は、ローカルで動作する VPN / プロキシクライアントツールです。本ポリシーは、本アプリがあなたの情報をどのように取り扱うかを説明します。基本原則：<strong>あなたのノード、サブスクリプション、設定、通信内容はあなたの端末内にのみ保存されます。当方は、安定性向上のために Google Firebase を通じて限定的かつ個人を特定できない形式の利用統計とクラッシュレポートのみを収集し、閲覧履歴や通信内容を収集することは一切ありません。</strong>アカウント登録は不要です。</p>
+<h2>1. 収集する情報と絶対に収集しない情報</h2>
+<p>安定性を継続的に改善するため、本アプリは Google Firebase を利用して限定的な統計とクラッシュ分析を行います：</p>
 <ul>
-<li>氏名、電話番号、メールアドレス、端末識別子などの個人識別情報は収集しません。</li>
-<li>分析 SDK、広告 SDK、クラッシュレポートは一切ありません。</li>
-<li>閲覧履歴や通信内容を記録・アップロードすることはありません。</li>
+<li><strong>利用統計（Firebase Analytics）</strong>：アプリインスタンス識別子、端末モデル、OS バージョン、アプリバージョン、おおよその地域（IP アドレスから推定）、セッション開始などのアプリ内イベント。</li>
+<li><strong>クラッシュレポート（Firebase Crashlytics）</strong>：クラッシュ時のスタックトレース、端末状態、アプリバージョン。</li>
+</ul>
+<p>これらのデータは当方に代わって Google が処理します（<a href="https://policies.google.com/privacy" rel="noopener">Google のプライバシーポリシー</a>をご参照ください）。閲覧履歴や通信内容は含まれず、広告には使用せず、第三者に販売することもありません。</p>
+<p>以下の情報は絶対に収集しません：</p>
+<ul>
+<li>氏名、電話番号、メールアドレスなどの個人識別情報。</li>
+<li>閲覧履歴や通信内容。記録もアップロードもしません。</li>
+<li>広告識別子。本アプリに広告 SDK は一切含まれません。</li>
 </ul>
 <h2>2. 端末内に保存されるデータ</h2>
 <p>以下のデータは端末上のアプリ専用ディレクトリにのみ保存され、アプリをアンインストールすると削除されます：</p>
@@ -297,6 +320,7 @@
 <li><strong>あなたが入力したサブスクリプションサーバー</strong>からの取得（手動更新、および設定した間隔で Android WorkManager によりバックグラウンド自動更新。設定で無効化可能）。</li>
 <li>第三者ソースからの GEO ルーティングデータのダウンロード（既定は jsDelivr CDN 上の Loyalsoldier/v2ray-rules-dat プロジェクト。URL は変更可能）。ダウンロード時、当該第三者は IP アドレスなど通常のリクエスト情報を受け取る場合があり、その取り扱いは各社のプライバシーポリシーに従います。</li>
 <li>アプリ内課金（Pro 解除）はすべて <strong>Google Play</strong> が処理します。本アプリは Google Play に購入状態を照会するのみです。</li>
+<li>第 1 章に記載の限定的な統計・クラッシュデータを <strong>Google Firebase</strong> にアップロードします。</li>
 </ul>
 <h2>4. 権限</h2>
 <table>
@@ -312,28 +336,35 @@
 <li><strong>サブスクリプションサーバー</strong>：あなたが設定するものであり、そのデータ取り扱いは運営者の責任です。信頼できるソースのみご利用ください。</li>
 <li><strong>GEO データの配布元</strong>：第三者 CDN / オープンソースプロジェクト。データファイルのダウンロード時のみアクセスします。</li>
 <li><strong>Google Play Billing</strong>：Pro 解除の決済を処理します。当方が支払い情報を受け取ったり保存したりすることはありません。<a href="https://policies.google.com/privacy" rel="noopener">Google のプライバシーポリシー</a>をご参照ください。</li>
+<li><strong>Google Firebase（Analytics / Crashlytics）</strong>：第 1 章に記載の利用統計とクラッシュレポートを処理します。<a href="https://policies.google.com/privacy" rel="noopener">Google のプライバシーポリシー</a>をご参照ください。</li>
 <li><strong>オープンソースコンポーネント</strong>：使用コンポーネントとライセンスはアプリ内「設定 → その他 → オープンソースライセンス」をご覧ください。</li>
 </ul>
 <h2>6. データの安全・保持・削除</h2>
-<p>データは Android のサンドボックスで保護されたアプリ専用ストレージに保存されます。当方はサーバーを運営せず、ユーザーアカウントもないため、あなたに関するサーバー側データは存在しません。接続ログはアプリ内の上限に従って自動的に整理されます。アプリをアンインストールするとすべてのローカルデータが削除されます。アプリ内でログの消去やノード / サブスクリプションの削除もいつでも可能です。プライバシーに関するご請求・ご質問は <a href="mailto:support@joywickapps.com">support@joywickapps.com</a> までご連絡ください。</p>
+<p>データは Android のサンドボックスで保護されたアプリ専用ストレージに保存されます。当方はサーバーを運営せず、ユーザーアカウントもありません。第 1 章に記載の Google Firebase が処理する限定的な統計・クラッシュデータを除き、あなたに関するサーバー側データは保持しません。接続ログはアプリ内の上限に従って自動的に整理されます。アプリをアンインストールするとすべてのローカルデータが削除されます。アプリ内でログの消去やノード / サブスクリプションの削除もいつでも可能です。プライバシーに関するご請求・ご質問は <a href="mailto:support@joywickapps.com">support@joywickapps.com</a> までご連絡ください。</p>
 <h2>7. 子どものプライバシー</h2>
 <p>本アプリは子ども向けに設計されたネットワークツールではなく、子どもを含むいかなるユーザーからも意図的に個人情報を収集することはありません。</p>
 <h2>8. 改定とお問い合わせ</h2>
 <p>本ポリシーの更新は本ページで公開し、発効日を更新します。ご質問・ご提案はメールにて：<a href="mailto:support@joywickapps.com">support@joywickapps.com</a>。</p>`
     },
     ko: {
-      label: '한국어',
       title: '개인정보 처리방침',
       updated: '시행일: 2026년 12월 6일',
       otherLabel: '이용약관',
       otherHref: 'terms.html',
       html: `
-<p>Velox VPN(이하 "본 앱")은 기기에서 로컬로 동작하는 VPN / 프록시 클라이언트 도구입니다. 본 방침은 본 앱이 귀하의 정보를 어떻게 처리하는지 설명합니다. 핵심 원칙: <strong>모든 데이터는 귀하의 기기에만 저장되며, 당사는 어떠한 개인정보도 수집하거나 업로드하지 않습니다.</strong> 계정 등록이 필요하지 않습니다.</p>
-<h2>1. 수집하지 않는 정보</h2>
+<p>Velox VPN(이하 "본 앱")은 기기에서 로컬로 동작하는 VPN / 프록시 클라이언트 도구입니다. 본 방침은 본 앱이 귀하의 정보를 어떻게 처리하는지 설명합니다. 핵심 원칙: <strong>노드, 구독, 설정 및 트래픽은 귀하의 기기에만 저장됩니다. 당사는 안정성 개선을 위해 Google Firebase를 통해 제한적이고 비식별화된 사용 통계와 충돌 보고서만 수집하며, 귀하의 방문 기록이나 트래픽 내용은 절대 수집하지 않습니다.</strong> 계정 등록이 필요하지 않습니다.</p>
+<h2>1. 수집하는 정보와 절대 수집하지 않는 정보</h2>
+<p>안정성을 지속적으로 개선하기 위해 본 앱은 Google Firebase를 사용하여 제한적인 분석과 충돌 보고를 수행합니다:</p>
 <ul>
-<li>이름, 전화번호, 이메일, 기기 식별자 등 개인 식별 정보를 수집하지 않습니다.</li>
-<li>분석 SDK, 광고 SDK, 충돌 보고가 일절 없습니다.</li>
-<li>귀하의 방문 기록이나 트래픽 내용을 기록하거나 업로드하지 않습니다.</li>
+<li><strong>사용 통계(Firebase Analytics)</strong>: 앱 인스턴스 식별자, 기기 모델, OS 버전, 앱 버전, 대략적인 지역(IP 주소에서 추정), 세션 시작 등 앱 내 이벤트.</li>
+<li><strong>충돌 보고서(Firebase Crashlytics)</strong>: 충돌 스택 트레이스, 충돌 시점의 기기 상태 및 앱 버전.</li>
+</ul>
+<p>이 데이터는 당사를 대신하여 Google이 처리하며(<a href="https://policies.google.com/privacy" rel="noopener">Google 개인정보 처리방침</a> 참조), 방문 기록이나 트래픽 내용을 포함하지 않고, 광고에 사용되지 않으며, 제3자에게 판매되지 않습니다.</p>
+<p>당사는 다음을 절대 수집하지 않습니다:</p>
+<ul>
+<li>개인 식별 정보(이름, 전화번호, 이메일 등).</li>
+<li>귀하의 방문 기록이나 트래픽 내용 — 절대 기록하거나 업로드하지 않습니다.</li>
+<li>광고 식별자. 본 앱에는 광고 SDK가 없습니다.</li>
 </ul>
 <h2>2. 기기에 저장되는 데이터</h2>
 <p>다음 데이터는 기기 내 앱 전용 디렉터리에만 저장되며, 앱 삭제 시 함께 제거됩니다:</p>
@@ -352,6 +383,7 @@
 <li><strong>귀하가 입력한 구독 서버</strong>에서 구독 콘텐츠 가져오기(수동 업데이트 및 귀하가 설정한 주기에 따른 Android WorkManager 백그라운드 자동 업데이트. 설정에서 끌 수 있음).</li>
 <li>제3자 소스에서 GEO 라우팅 데이터 다운로드(기본값: jsDelivr CDN의 Loyalsoldier/v2ray-rules-dat 프로젝트. URL 변경 가능). 다운로드 시 해당 제3자가 IP 주소 등 일반 요청 정보를 받을 수 있으며, 이는 해당 업체의 개인정보 처리방침을 따릅니다.</li>
 <li>앱 내 결제(Pro 잠금 해제)는 전적으로 <strong>Google Play</strong>가 처리합니다. 본 앱은 Google Play에 구매 상태만 조회합니다.</li>
+<li>1장에 설명된 제한적인 통계 및 충돌 데이터를 <strong>Google Firebase</strong>에 업로드합니다.</li>
 </ul>
 <h2>4. 권한 안내</h2>
 <table>
@@ -367,28 +399,35 @@
 <li><strong>구독 서버</strong>: 귀하가 직접 구성하며, 데이터 처리 행위는 해당 서버 운영자의 책임입니다. 신뢰할 수 있는 소스만 사용하십시오.</li>
 <li><strong>GEO 데이터 다운로드 소스</strong>: 제3자 CDN / 오픈소스 프로젝트로, 데이터 파일 다운로드 시에만 접근합니다.</li>
 <li><strong>Google Play 결제</strong>: Pro 잠금 해제 결제를 처리합니다. 당사는 귀하의 결제 정보를 받거나 저장하지 않습니다. <a href="https://policies.google.com/privacy" rel="noopener">Google 개인정보 처리방침</a>을 참조하십시오.</li>
+<li><strong>Google Firebase (Analytics &amp; Crashlytics)</strong>: 1장에 설명된 사용 통계와 충돌 보고서를 처리합니다. <a href="https://policies.google.com/privacy" rel="noopener">Google 개인정보 처리방침</a>을 참조하십시오.</li>
 <li><strong>오픈소스 구성요소</strong>: 사용 구성요소와 라이선스는 앱 내 "설정 → 기타 → 오픈소스 라이선스"에서 확인할 수 있습니다.</li>
 </ul>
 <h2>6. 데이터 보안, 보존 및 삭제</h2>
-<p>데이터는 Android 샌드박스로 보호되는 앱 전용 저장소에 보관됩니다. 당사는 서버를 운영하지 않고 사용자 계정도 없으므로 귀하에 관한 서버 측 데이터가 존재하지 않습니다. 연결 로그는 앱 내 순환 한도에 따라 자동 정리됩니다. 앱 삭제 시 모든 로컬 데이터가 삭제됩니다. 앱 내에서 언제든지 로그를 지우거나 노드 / 구독을 삭제할 수도 있습니다. 개인정보 관련 요청이나 문의는 <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>으로 연락해 주십시오.</p>
+<p>데이터는 Android 샌드박스로 보호되는 앱 전용 저장소에 보관됩니다. 당사는 서버를 운영하지 않고 사용자 계정도 없으며, 1장에 설명된 Google Firebase가 처리하는 제한적인 통계 및 충돌 데이터를 제외하고 귀하에 관한 서버 측 데이터를 보유하지 않습니다. 연결 로그는 앱 내 순환 한도에 따라 자동 정리됩니다. 앱 삭제 시 모든 로컬 데이터가 삭제됩니다. 앱 내에서 언제든지 로그를 지우거나 노드 / 구독을 삭제할 수도 있습니다. 개인정보 관련 요청이나 문의는 <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>으로 연락해 주십시오.</p>
 <h2>7. 아동 개인정보</h2>
 <p>본 앱은 아동을 대상으로 설계되지 않은 네트워크 도구이며, 아동을 포함한 어떠한 사용자의 개인정보도 의도적으로 수집하지 않습니다.</p>
 <h2>8. 방침 변경 및 문의</h2>
 <p>본 방침의 변경 사항은 본 페이지에 게시하고 시행일을 갱신합니다. 문의나 제안은 이메일로 보내주십시오: <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>`
     },
     fr: {
-      label: 'Français',
       title: 'Politique de confidentialité',
       updated: 'Date d’effet : 6 décembre 2026',
       otherLabel: 'Conditions d’utilisation',
       otherHref: 'terms.html',
       html: `
-<p>Velox VPN (l’« Application ») est un outil client VPN / proxy local. La présente politique explique comment l’Application traite vos informations. Principe fondamental : <strong>toutes les données restent sur votre appareil ; nous ne collectons ni ne transmettons aucune information personnelle.</strong> Aucun compte ni inscription n’est requis.</p>
-<h2>1. Ce que nous ne collectons pas</h2>
+<p>Velox VPN (l’« Application ») est un outil client VPN / proxy local. La présente politique explique comment l’Application traite vos informations. Principe fondamental : <strong>vos nœuds, abonnements, paramètres et votre trafic restent sur votre appareil ; nous collectons uniquement des statistiques d’utilisation et des rapports de plantage limités et désidentifiés via Google Firebase pour améliorer la stabilité, et nous ne collectons jamais votre historique de navigation ni le contenu de votre trafic.</strong> Aucun compte ni inscription n’est requis.</p>
+<h2>1. Ce que nous collectons et ce que nous ne collectons jamais</h2>
+<p>Pour continuer d’améliorer la stabilité, l’Application utilise Google Firebase pour des analyses et des rapports de plantage limités :</p>
 <ul>
-<li>Aucune information d’identité personnelle (nom, numéro de téléphone, e-mail, identifiants d’appareil, etc.).</li>
-<li>Aucun SDK d’analyse, aucun SDK publicitaire, aucun rapport de plantage.</li>
-<li>Votre historique de navigation et le contenu de votre trafic ne sont jamais enregistrés ni transmis.</li>
+<li><strong>Statistiques d’utilisation (Firebase Analytics)</strong> : identifiant d’instance de l’application, modèle de l’appareil, version du système, version de l’application, région approximative (déduite de l’adresse IP) et événements in-app tels que les démarrages de session.</li>
+<li><strong>Rapports de plantage (Firebase Crashlytics)</strong> : traces de pile des plantages, état de l’appareil et version de l’application au moment du plantage.</li>
+</ul>
+<p>Ces données sont traitées par Google pour notre compte (voir la <a href="https://policies.google.com/privacy" rel="noopener">politique de confidentialité de Google</a>) ; elles ne contiennent ni historique de navigation ni contenu de trafic, ne sont pas utilisées à des fins publicitaires et ne sont pas vendues à des tiers.</p>
+<p>Nous ne collectons jamais :</p>
+<ul>
+<li>Les informations d’identité personnelle (nom, numéro de téléphone, e-mail, etc.).</li>
+<li>Votre historique de navigation ou le contenu de votre trafic — jamais enregistrés ni transmis.</li>
+<li>Les identifiants publicitaires ; l’Application ne contient aucun SDK publicitaire.</li>
 </ul>
 <h2>2. Données stockées localement</h2>
 <p>Les données suivantes sont stockées uniquement dans le répertoire privé de l’Application sur votre appareil et sont supprimées à la désinstallation :</p>
@@ -407,6 +446,7 @@
 <li>Récupération des abonnements depuis les <strong>serveurs d’abonnement que vous saisissez</strong> (mises à jour manuelles, plus mises à jour automatiques facultatives en arrière-plan via Android WorkManager à l’intervalle que vous définissez ; désactivable dans les paramètres).</li>
 <li>Téléchargement de données de routage GEO depuis des sources tierces (par défaut : le projet Loyalsoldier/v2ray-rules-dat via le CDN jsDelivr ; URL personnalisable). Ces tiers peuvent recevoir des informations de requête standard telles que votre adresse IP, régies par leurs propres politiques de confidentialité.</li>
 <li>Les achats intégrés (déblocage Pro) sont entièrement traités par <strong>Google Play</strong> ; l’Application ne fait qu’interroger Google Play sur l’état de votre achat.</li>
+<li>Transmission à <strong>Google Firebase</strong> des statistiques et données de plantage limitées décrites à la section 1.</li>
 </ul>
 <h2>4. Autorisations</h2>
 <table>
@@ -422,28 +462,35 @@
 <li><strong>Serveurs d’abonnement</strong> : configurés par vous ; leurs pratiques de données relèvent de leurs opérateurs. N’utilisez que des sources de confiance.</li>
 <li><strong>Sources de données GEO</strong> : CDN / projets open source tiers, consultés uniquement lors du téléchargement des fichiers de données.</li>
 <li><strong>Google Play Billing</strong> : traite le paiement du déblocage Pro. Nous ne recevons ni ne stockons jamais vos informations de paiement. Voir la <a href="https://policies.google.com/privacy" rel="noopener">politique de confidentialité de Google</a>.</li>
+<li><strong>Google Firebase (Analytics &amp; Crashlytics)</strong> : traite les statistiques d’utilisation et les rapports de plantage décrits à la section 1. Voir la <a href="https://policies.google.com/privacy" rel="noopener">politique de confidentialité de Google</a>.</li>
 <li><strong>Composants open source</strong> : voir « Paramètres → Autres → Licences open source » dans l’Application pour les composants et leurs licences.</li>
 </ul>
 <h2>6. Sécurité, conservation et suppression des données</h2>
-<p>Les données sont conservées dans le stockage privé de l’Application, protégé par le bac à sable Android. Nous n’explotons aucun serveur et ne gérons aucun compte utilisateur : il n’existe donc aucune donnée vous concernant côté serveur. Les journaux de connexion sont automatiquement limités selon un plafond glissant interne. La désinstallation de l’Application supprime toutes les données locales. Vous pouvez aussi effacer les journaux ou supprimer des nœuds / abonnements à tout moment dans l’Application. Pour toute demande ou question relative à la confidentialité, contactez <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>
+<p>Les données sont conservées dans le stockage privé de l’Application, protégé par le bac à sable Android. Nous n’explotons aucun serveur et ne gérons aucun compte utilisateur ; à l’exception des statistiques et données de plantage limitées traitées par Google Firebase décrites à la section 1, nous ne détenons aucune donnée vous concernant côté serveur. Les journaux de connexion sont automatiquement limités selon un plafond glissant interne. La désinstallation de l’Application supprime toutes les données locales. Vous pouvez aussi effacer les journaux ou supprimer des nœuds / abonnements à tout moment dans l’Application. Pour toute demande ou question relative à la confidentialité, contactez <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>
 <h2>7. Confidentialité des enfants</h2>
 <p>L’Application est un outil réseau qui n’est pas conçu pour les enfants et ne collecte sciemment aucune information personnelle d’aucun utilisateur, y compris les enfants.</p>
 <h2>8. Modifications et contact</h2>
 <p>Les mises à jour de cette politique seront publiées sur cette page avec une date d’effet révisée. Pour toute question ou suggestion, écrivez à : <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>`
     },
     de: {
-      label: 'Deutsch',
       title: 'Datenschutzerklärung',
       updated: 'Gültig ab: 6. Dezember 2026',
       otherLabel: 'Nutzungsbedingungen',
       otherHref: 'terms.html',
       html: `
-<p>Velox VPN (die „App“) ist ein lokales VPN-/Proxy-Client-Werkzeug. Diese Erklärung beschreibt, wie die App mit Ihren Informationen umgeht. Grundprinzip: <strong>Alle Daten bleiben auf Ihrem Gerät; wir erheben und übertragen keine personenbezogenen Daten.</strong> Ein Konto oder eine Registrierung ist nicht erforderlich.</p>
-<h2>1. Was wir nicht erheben</h2>
+<p>Velox VPN (die „App“) ist ein lokales VPN-/Proxy-Client-Werkzeug. Diese Erklärung beschreibt, wie die App mit Ihren Informationen umgeht. Grundprinzip: <strong>Ihre Knoten, Abonnements, Einstellungen und Ihr Traffic bleiben auf Ihrem Gerät; wir erheben über Google Firebase lediglich begrenzte, de-identifizierte Nutzungsstatistiken und Absturzberichte zur Verbesserung der Stabilität, und wir erfassen niemals Ihren Browserverlauf oder Ihre Traffic-Inhalte.</strong> Ein Konto oder eine Registrierung ist nicht erforderlich.</p>
+<h2>1. Was wir erheben und was wir niemals erheben</h2>
+<p>Um die Stabilität kontinuierlich zu verbessern, nutzt die App Google Firebase für begrenzte Analysen und Absturzberichte:</p>
 <ul>
-<li>Keine personenbezogenen Identitätsdaten (Name, Telefonnummer, E-Mail, Gerätekennungen usw.).</li>
-<li>Keine Analyse-SDKs, keine Werbe-SDKs, keine Absturzberichte.</li>
-<li>Ihr Browserverlauf und Ihre Traffic-Inhalte werden niemals aufgezeichnet oder hochgeladen.</li>
+<li><strong>Nutzungsstatistiken (Firebase Analytics)</strong>: App-Instanz-Kennung, Gerätemodell, Betriebssystemversion, App-Version, ungefähre Region (aus der IP-Adresse abgeleitet) sowie In-App-Ereignisse wie Sitzungsstarts.</li>
+<li><strong>Absturzberichte (Firebase Crashlytics)</strong>: Absturz-Stacktraces, Gerätezustand und App-Version zum Zeitpunkt des Absturzes.</li>
+</ul>
+<p>Diese Daten werden von Google in unserem Auftrag verarbeitet (siehe die <a href="https://policies.google.com/privacy" rel="noopener">Datenschutzerklärung von Google</a>); sie enthalten keinen Browserverlauf und keine Traffic-Inhalte, werden nicht für Werbung verwendet und nicht an Dritte verkauft.</p>
+<p>Wir erheben niemals:</p>
+<ul>
+<li>Persönliche Identitätsdaten (Name, Telefonnummer, E-Mail usw.).</li>
+<li>Ihren Browserverlauf oder Ihre Traffic-Inhalte — werden niemals aufgezeichnet oder hochgeladen.</li>
+<li>Werbe-IDs; die App enthält keine Werbe-SDKs.</li>
 </ul>
 <h2>2. Lokal gespeicherte Daten</h2>
 <p>Die folgenden Daten werden ausschließlich im privaten Verzeichnis der App auf Ihrem Gerät gespeichert und bei der Deinstallation gelöscht:</p>
@@ -462,6 +509,7 @@
 <li>Abruf von Abonnements von <strong>den von Ihnen eingetragenen Abo-Servern</strong> (manuelle Updates sowie optionale periodische Hintergrund-Updates über Android WorkManager im von Ihnen festgelegten Intervall; in den Einstellungen deaktivierbar).</li>
 <li>Download von GEO-Routing-Daten aus Drittquellen (Standard: das Projekt Loyalsoldier/v2ray-rules-dat über das jsDelivr-CDN; URL anpassbar). Solche Dritten können übliche Anfrageinformationen wie Ihre IP-Adresse erhalten; dies unterliegt deren eigenen Datenschutzerklärungen.</li>
 <li>In-App-Käufe (Pro-Freischaltung) werden vollständig von <strong>Google Play</strong> abgewickelt; die App fragt lediglich Ihren Kaufstatus bei Google Play ab.</li>
+<li>Hochladen der in Abschnitt 1 beschriebenen begrenzten Statistik- und Absturzdaten an <strong>Google Firebase</strong>.</li>
 </ul>
 <h2>4. Berechtigungen</h2>
 <table>
@@ -477,28 +525,35 @@
 <li><strong>Abo-Server</strong>: von Ihnen konfiguriert; deren Datenpraktiken liegen in der Verantwortung der Betreiber. Nutzen Sie nur Quellen, denen Sie vertrauen.</li>
 <li><strong>GEO-Datenquellen</strong>: Dritt-CDNs / Open-Source-Projekte, nur beim Herunterladen der Datendateien kontaktiert.</li>
 <li><strong>Google Play Billing</strong>: wickelt die Zahlung für die Pro-Freischaltung ab. Wir erhalten und speichern niemals Ihre Zahlungsinformationen. Siehe die <a href="https://policies.google.com/privacy" rel="noopener">Datenschutzerklärung von Google</a>.</li>
+<li><strong>Google Firebase (Analytics &amp; Crashlytics)</strong>: verarbeitet die in Abschnitt 1 beschriebenen Nutzungsstatistiken und Absturzberichte. Siehe die <a href="https://policies.google.com/privacy" rel="noopener">Datenschutzerklärung von Google</a>.</li>
 <li><strong>Open-Source-Komponenten</strong>: Komponenten und Lizenzen finden Sie in der App unter „Einstellungen → Sonstiges → Open-Source-Lizenzen“.</li>
 </ul>
 <h2>6. Datensicherheit, Aufbewahrung und Löschung</h2>
-<p>Die Daten liegen im privaten Speicher der App, geschützt durch die Android-Sandbox. Wir betreiben keine Server und führen keine Nutzerkonten, daher existieren keine serverseitigen Daten über Sie. Verbindungsprotokolle werden automatisch auf ein rollierendes Limit begrenzt. Die Deinstallation der App löscht alle lokalen Daten. Sie können Protokolle sowie Knoten / Abonnements auch jederzeit in der App löschen. Für Datenschutzanfragen oder Fragen kontaktieren Sie <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>
+<p>Die Daten liegen im privaten Speicher der App, geschützt durch die Android-Sandbox. Wir betreiben keine Server und führen keine Nutzerkonten; abgesehen von den in Abschnitt 1 beschriebenen, von Google Firebase verarbeiteten begrenzten Statistik- und Absturzdaten halten wir keine serverseitigen Daten über Sie. Verbindungsprotokolle werden automatisch auf ein rollierendes Limit begrenzt. Die Deinstallation der App löscht alle lokalen Daten. Sie können Protokolle sowie Knoten / Abonnements auch jederzeit in der App löschen. Für Datenschutzanfragen oder Fragen kontaktieren Sie <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>
 <h2>7. Privatsphäre von Kindern</h2>
 <p>Die App ist ein Netzwerk-Werkzeug, das nicht für Kinder konzipiert ist und wissentlich keine personenbezogenen Daten von Nutzern einschließlich Kindern erhebt.</p>
 <h2>8. Änderungen und Kontakt</h2>
 <p>Aktualisierungen dieser Erklärung werden auf dieser Seite mit geändertem Gültigkeitsdatum veröffentlicht. Fragen oder Anregungen per E-Mail an: <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>`
     },
     it: {
-      label: 'Italiano',
       title: 'Informativa sulla privacy',
       updated: 'Data di efficacia: 6 dicembre 2026',
       otherLabel: 'Termini di servizio',
       otherHref: 'terms.html',
       html: `
-<p>Velox VPN (l’«App») è uno strumento client VPN / proxy locale. Questa informativa spiega come l’App gestisce le tue informazioni. Principio fondamentale: <strong>tutti i dati restano sul tuo dispositivo; non raccogliamo né carichiamo alcuna informazione personale.</strong> Non è richiesto alcun account o registrazione.</p>
-<h2>1. Cosa non raccogliamo</h2>
+<p>Velox VPN (l’«App») è uno strumento client VPN / proxy locale. Questa informativa spiega come l’App gestisce le tue informazioni. Principio fondamentale: <strong>i tuoi nodi, abbonamenti, impostazioni e il tuo traffico restano sul tuo dispositivo; raccogliamo solo statistiche di utilizzo e segnalazioni di arresti anomali limitate e de-identificate tramite Google Firebase per migliorare la stabilità, e non raccogliamo mai la cronologia di navigazione né il contenuto del traffico.</strong> Non è richiesto alcun account o registrazione.</p>
+<h2>1. Cosa raccogliamo e cosa non raccogliamo mai</h2>
+<p>Per continuare a migliorare la stabilità, l’App utilizza Google Firebase per analisi e segnalazioni di arresti anomali limitate:</p>
 <ul>
-<li>Nessuna informazione identificativa personale (nome, numero di telefono, email, identificatori del dispositivo, ecc.).</li>
-<li>Nessun SDK di analisi, nessun SDK pubblicitario, nessuna segnalazione di arresti anomali.</li>
-<li>La cronologia di navigazione e il contenuto del traffico non vengono mai registrati né caricati.</li>
+<li><strong>Statistiche di utilizzo (Firebase Analytics)</strong>: identificatore di istanza dell’app, modello del dispositivo, versione del sistema, versione dell’app, regione approssimativa (dedotta dall’indirizzo IP) ed eventi in-app come gli avvii di sessione.</li>
+<li><strong>Segnalazioni di arresti anomali (Firebase Crashlytics)</strong>: stack trace degli arresti anomali, stato del dispositivo e versione dell’app al momento dell’arresto anomalo.</li>
+</ul>
+<p>Questi dati sono trattati da Google per nostro conto (vedi l’<a href="https://policies.google.com/privacy" rel="noopener">informativa sulla privacy di Google</a>); non contengono cronologia di navigazione né contenuto del traffico, non vengono usati per pubblicità e non vengono venduti a terzi.</p>
+<p>Non raccogliamo mai:</p>
+<ul>
+<li>Informazioni identificative personali (nome, numero di telefono, email, ecc.).</li>
+<li>La cronologia di navigazione o il contenuto del traffico — mai registrati né caricati.</li>
+<li>Identificatori pubblicitari; l’App non contiene SDK pubblicitari.</li>
 </ul>
 <h2>2. Dati archiviati localmente</h2>
 <p>I seguenti dati sono archiviati solo nella directory privata dell’App sul tuo dispositivo e vengono rimossi alla disinstallazione:</p>
@@ -517,6 +572,7 @@
 <li>Recupero degli abbonamenti dai <strong>server di abbonamento che inserisci</strong> (aggiornamenti manuali, più aggiornamenti automatici facoltativi in background tramite Android WorkManager all’intervallo impostato; disattivabile nelle impostazioni).</li>
 <li>Download di dati di routing GEO da fonti di terze parti (predefinita: il progetto Loyalsoldier/v2ray-rules-dat tramite il CDN jsDelivr; URL personalizzabile). Tali terze parti possono ricevere informazioni standard della richiesta come il tuo indirizzo IP, regolate dalle rispettive informative sulla privacy.</li>
 <li>Gli acquisti in-app (sblocco Pro) sono gestiti interamente da <strong>Google Play</strong>; l’App interroga solo Google Play sullo stato dell’acquisto.</li>
+<li>Caricamento su <strong>Google Firebase</strong> dei dati statistici e di arresto anomalo limitati descritti nella sezione 1.</li>
 </ul>
 <h2>4. Autorizzazioni</h2>
 <table>
@@ -532,28 +588,35 @@
 <li><strong>Server di abbonamento</strong>: configurati da te; le loro pratiche sui dati sono responsabilità dei rispettivi gestori. Usa solo fonti di cui ti fidi.</li>
 <li><strong>Fonti dei dati GEO</strong>: CDN / progetti open source di terze parti, contattati solo durante il download dei file di dati.</li>
 <li><strong>Google Play Billing</strong>: gestisce il pagamento dello sblocco Pro. Non riceviamo né conserviamo mai le tue informazioni di pagamento. Vedi l’<a href="https://policies.google.com/privacy" rel="noopener">informativa sulla privacy di Google</a>.</li>
+<li><strong>Google Firebase (Analytics &amp; Crashlytics)</strong>: tratta le statistiche di utilizzo e le segnalazioni di arresti anomali descritte nella sezione 1. Vedi l’<a href="https://policies.google.com/privacy" rel="noopener">informativa sulla privacy di Google</a>.</li>
 <li><strong>Componenti open source</strong>: vedi «Impostazioni → Altro → Licenze open source» nell’App per componenti e licenze.</li>
 </ul>
 <h2>6. Sicurezza, conservazione ed eliminazione dei dati</h2>
-<p>I dati sono conservati nell’archivio privato dell’App, protetto dalla sandbox di Android. Non gestiamo server né account utente, quindi non esistono dati che ti riguardano lato server. I log di connessione vengono limitati automaticamente secondo un limite scorrevole interno. La disinstallazione dell’App elimina tutti i dati locali. Puoi anche cancellare i log o eliminare nodi / abbonamenti in qualsiasi momento nell’App. Per richieste o domande sulla privacy, contatta <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>
+<p>I dati sono conservati nell’archivio privato dell’App, protetto dalla sandbox di Android. Non gestiamo server né account utente; a parte i dati statistici e di arresto anomalo limitati trattati da Google Firebase descritti nella sezione 1, non conserviamo dati che ti riguardano lato server. I log di connessione vengono limitati automaticamente secondo un limite scorrevole interno. La disinstallazione dell’App elimina tutti i dati locali. Puoi anche cancellare i log o eliminare nodi / abbonamenti in qualsiasi momento nell’App. Per richieste o domande sulla privacy, contatta <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>
 <h2>7. Privacy dei minori</h2>
 <p>L’App è uno strumento di rete non progettato per i minori e non raccoglie consapevolmente informazioni personali da alcun utente, inclusi i minori.</p>
 <h2>8. Modifiche e contatti</h2>
 <p>Gli aggiornamenti di questa informativa saranno pubblicati su questa pagina con una data di efficacia revisionata. Per domande o suggerimenti, scrivi a: <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>`
     },
     es: {
-      label: 'Español',
       title: 'Política de privacidad',
       updated: 'Fecha de vigencia: 6 de diciembre de 2026',
       otherLabel: 'Términos de servicio',
       otherHref: 'terms.html',
       html: `
-<p>Velox VPN (la «Aplicación») es una herramienta cliente de VPN / proxy local. Esta política explica cómo la Aplicación gestiona tu información. Principio fundamental: <strong>todos los datos permanecen en tu dispositivo; no recopilamos ni subimos ninguna información personal.</strong> No se requiere cuenta ni registro.</p>
-<h2>1. Lo que no recopilamos</h2>
+<p>Velox VPN (la «Aplicación») es una herramienta cliente de VPN / proxy local. Esta política explica cómo la Aplicación gestiona tu información. Principio fundamental: <strong>tus nodos, suscripciones, ajustes y tu tráfico permanecen en tu dispositivo; solo recopilamos estadísticas de uso e informes de fallos limitados y desidentificados a través de Google Firebase para mejorar la estabilidad, y nunca recopilamos tu historial de navegación ni el contenido de tu tráfico.</strong> No se requiere cuenta ni registro.</p>
+<h2>1. Lo que recopilamos y lo que nunca recopilamos</h2>
+<p>Para seguir mejorando la estabilidad, la Aplicación utiliza Google Firebase para análisis e informes de fallos limitados:</p>
 <ul>
-<li>Ninguna información de identidad personal (nombre, número de teléfono, correo electrónico, identificadores del dispositivo, etc.).</li>
-<li>Sin SDK de analítica, sin SDK de publicidad, sin informes de fallos.</li>
-<li>Tu historial de navegación y el contenido de tu tráfico nunca se registran ni se suben.</li>
+<li><strong>Estadísticas de uso (Firebase Analytics)</strong>: identificador de instancia de la aplicación, modelo del dispositivo, versión del sistema, versión de la aplicación, región aproximada (deducida de la dirección IP) y eventos dentro de la aplicación, como inicios de sesión.</li>
+<li><strong>Informes de fallos (Firebase Crashlytics)</strong>: trazas de pila de los fallos, estado del dispositivo y versión de la aplicación en el momento del fallo.</li>
+</ul>
+<p>Estos datos son procesados por Google en nuestro nombre (consulta la <a href="https://policies.google.com/privacy" rel="noopener">política de privacidad de Google</a>); no contienen historial de navegación ni contenido de tráfico, no se usan con fines publicitarios y no se venden a terceros.</p>
+<p>Nunca recopilamos:</p>
+<ul>
+<li>Información de identidad personal (nombre, número de teléfono, correo electrónico, etc.).</li>
+<li>Tu historial de navegación o el contenido de tu tráfico: nunca se registran ni se suben.</li>
+<li>Identificadores de publicidad; la Aplicación no contiene SDK de publicidad.</li>
 </ul>
 <h2>2. Datos almacenados localmente</h2>
 <p>Los siguientes datos se almacenan únicamente en el directorio privado de la Aplicación en tu dispositivo y se eliminan al desinstalarla:</p>
@@ -572,6 +635,7 @@
 <li>Obtención de suscripciones desde <strong>los servidores de suscripción que introduces</strong> (actualizaciones manuales, más actualizaciones automáticas opcionales en segundo plano mediante Android WorkManager al intervalo que definas; se puede desactivar en Ajustes).</li>
 <li>Descarga de datos de enrutamiento GEO desde fuentes de terceros (por defecto: el proyecto Loyalsoldier/v2ray-rules-dat a través del CDN jsDelivr; URL personalizable). Dichos terceros pueden recibir información estándar de la solicitud, como tu dirección IP, regulada por sus propias políticas de privacidad.</li>
 <li>Las compras dentro de la aplicación (desbloqueo Pro) son procesadas íntegramente por <strong>Google Play</strong>; la Aplicación solo consulta a Google Play el estado de tu compra.</li>
+<li>Subida a <strong>Google Firebase</strong> de los datos estadísticos y de fallos limitados descritos en la sección 1.</li>
 </ul>
 <h2>4. Permisos</h2>
 <table>
@@ -587,28 +651,35 @@
 <li><strong>Servidores de suscripción</strong>: configurados por ti; sus prácticas de datos son responsabilidad de sus operadores. Usa solo fuentes de confianza.</li>
 <li><strong>Fuentes de datos GEO</strong>: CDN / proyectos de código abierto de terceros, a los que se accede solo al descargar los archivos de datos.</li>
 <li><strong>Google Play Billing</strong>: procesa el pago del desbloqueo Pro. Nunca recibimos ni almacenamos tu información de pago. Consulta la <a href="https://policies.google.com/privacy" rel="noopener">política de privacidad de Google</a>.</li>
+<li><strong>Google Firebase (Analytics &amp; Crashlytics)</strong>: procesa las estadísticas de uso y los informes de fallos descritos en la sección 1. Consulta la <a href="https://policies.google.com/privacy" rel="noopener">política de privacidad de Google</a>.</li>
 <li><strong>Componentes de código abierto</strong>: consulta «Ajustes → Otros → Licencias de código abierto» en la Aplicación para ver los componentes y sus licencias.</li>
 </ul>
 <h2>6. Seguridad, conservación y eliminación de datos</h2>
-<p>Los datos se guardan en el almacenamiento privado de la Aplicación, protegido por el sandbox de Android. No operamos servidores ni tenemos cuentas de usuario, por lo que no existen datos sobre ti en ningún servidor. Los registros de conexión se recortan automáticamente según un límite rotativo interno. Desinstalar la Aplicación elimina todos los datos locales. También puedes borrar registros o eliminar nodos / suscripciones en cualquier momento desde la Aplicación. Para solicitudes o preguntas sobre privacidad, contacta con <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>
+<p>Los datos se guardan en el almacenamiento privado de la Aplicación, protegido por el sandbox de Android. No operamos servidores ni tenemos cuentas de usuario; salvo los datos estadísticos y de fallos limitados procesados por Google Firebase descritos en la sección 1, no conservamos datos sobre ti en ningún servidor. Los registros de conexión se recortan automáticamente según un límite rotativo interno. Desinstalar la Aplicación elimina todos los datos locales. También puedes borrar registros o eliminar nodos / suscripciones en cualquier momento desde la Aplicación. Para solicitudes o preguntas sobre privacidad, contacta con <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>
 <h2>7. Privacidad de los menores</h2>
 <p>La Aplicación es una herramienta de red no diseñada para menores y no recopila conscientemente información personal de ningún usuario, incluidos los menores.</p>
 <h2>8. Cambios y contacto</h2>
 <p>Las actualizaciones de esta política se publicarán en esta página con una fecha de vigencia revisada. Para preguntas o sugerencias, escribe a: <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>`
     },
     pt: {
-      label: 'Português',
       title: 'Política de Privacidade',
       updated: 'Data de vigência: 6 de dezembro de 2026',
       otherLabel: 'Termos de Serviço',
       otherHref: 'terms.html',
       html: `
-<p>Velox VPN (o "Aplicativo") é uma ferramenta cliente de VPN / proxy local. Esta política explica como o Aplicativo trata suas informações. Princípio fundamental: <strong>todos os dados permanecem no seu dispositivo; não coletamos nem enviamos nenhuma informação pessoal.</strong> Não é necessária conta nem cadastro.</p>
-<h2>1. O que não coletamos</h2>
+<p>Velox VPN (o "Aplicativo") é uma ferramenta cliente de VPN / proxy local. Esta política explica como o Aplicativo trata suas informações. Princípio fundamental: <strong>seus nós, assinaturas, configurações e seu tráfego permanecem no seu dispositivo; coletamos apenas estatísticas de uso e relatórios de falhas limitados e desidentificados via Google Firebase para melhorar a estabilidade, e nunca coletamos seu histórico de navegação nem o conteúdo do seu tráfego.</strong> Não é necessária conta nem cadastro.</p>
+<h2>1. O que coletamos e o que nunca coletamos</h2>
+<p>Para continuar melhorando a estabilidade, o Aplicativo usa o Google Firebase para análises e relatórios de falhas limitados:</p>
 <ul>
-<li>Nenhuma informação de identidade pessoal (nome, telefone, e-mail, identificadores do dispositivo etc.).</li>
-<li>Sem SDKs de análise, sem SDKs de publicidade, sem relatórios de falhas.</li>
-<li>Seu histórico de navegação e o conteúdo do seu tráfego nunca são registrados nem enviados.</li>
+<li><strong>Estatísticas de uso (Firebase Analytics)</strong>: identificador de instância do aplicativo, modelo do dispositivo, versão do sistema, versão do aplicativo, região aproximada (derivada do endereço IP) e eventos no aplicativo, como inícios de sessão.</li>
+<li><strong>Relatórios de falhas (Firebase Crashlytics)</strong>: stack traces das falhas, estado do dispositivo e versão do aplicativo no momento da falha.</li>
+</ul>
+<p>Esses dados são processados pelo Google em nosso nome (consulte a <a href="https://policies.google.com/privacy" rel="noopener">Política de Privacidade do Google</a>); não contêm histórico de navegação nem conteúdo de tráfego, não são usados para publicidade e não são vendidos a terceiros.</p>
+<p>Nunca coletamos:</p>
+<ul>
+<li>Informações de identidade pessoal (nome, telefone, e-mail etc.).</li>
+<li>Seu histórico de navegação ou o conteúdo do seu tráfego — nunca registrados nem enviados.</li>
+<li>Identificadores de publicidade; o Aplicativo não contém SDKs de publicidade.</li>
 </ul>
 <h2>2. Dados armazenados localmente</h2>
 <p>Os dados a seguir ficam apenas no diretório privado do Aplicativo no seu dispositivo e são removidos ao desinstalar:</p>
@@ -627,6 +698,7 @@
 <li>Obtenção de assinaturas dos <strong>servidores de assinatura que você informa</strong> (atualizações manuais, mais atualizações automáticas opcionais em segundo plano via Android WorkManager no intervalo que você definir; pode ser desativado nas Configurações).</li>
 <li>Download de dados de roteamento GEO de fontes de terceiros (padrão: o projeto Loyalsoldier/v2ray-rules-dat via CDN jsDelivr; URL personalizável). Esses terceiros podem receber informações padrão da requisição, como seu endereço IP, regidas pelas suas próprias políticas de privacidade.</li>
 <li>As compras no aplicativo (desbloqueio Pro) são processadas inteiramente pelo <strong>Google Play</strong>; o Aplicativo apenas consulta o status da sua compra no Google Play.</li>
+<li>Envio ao <strong>Google Firebase</strong> dos dados estatísticos e de falhas limitados descritos na seção 1.</li>
 </ul>
 <h2>4. Permissões</h2>
 <table>
@@ -642,28 +714,35 @@
 <li><strong>Servidores de assinatura</strong>: configurados por você; suas práticas de dados são responsabilidade dos operadores. Use apenas fontes confiáveis.</li>
 <li><strong>Fontes de dados GEO</strong>: CDNs / projetos de código aberto de terceiros, acessados apenas ao baixar os arquivos de dados.</li>
 <li><strong>Google Play Billing</strong>: processa o pagamento do desbloqueio Pro. Nunca recebemos nem armazenamos suas informações de pagamento. Consulte a <a href="https://policies.google.com/privacy" rel="noopener">Política de Privacidade do Google</a>.</li>
+<li><strong>Google Firebase (Analytics &amp; Crashlytics)</strong>: processa as estatísticas de uso e os relatórios de falhas descritos na seção 1. Consulte a <a href="https://policies.google.com/privacy" rel="noopener">Política de Privacidade do Google</a>.</li>
 <li><strong>Componentes de código aberto</strong>: veja "Configurações → Outros → Licenças de código aberto" no Aplicativo para os componentes e suas licenças.</li>
 </ul>
 <h2>6. Segurança, retenção e exclusão de dados</h2>
-<p>Os dados ficam no armazenamento privado do Aplicativo, protegido pelo sandbox do Android. Não operamos servidores nem temos contas de usuário, portanto não existem dados sobre você no lado do servidor. Os logs de conexão são cortados automaticamente por um limite rotativo interno. Desinstalar o Aplicativo exclui todos os dados locais. Você também pode apagar logs ou excluir nós / assinaturas a qualquer momento no Aplicativo. Para solicitações ou dúvidas sobre privacidade, contate <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>
+<p>Os dados ficam no armazenamento privado do Aplicativo, protegido pelo sandbox do Android. Não operamos servidores nem temos contas de usuário; exceto pelos dados estatísticos e de falhas limitados processados pelo Google Firebase descritos na seção 1, não mantemos dados sobre você no lado do servidor. Os logs de conexão são cortados automaticamente por um limite rotativo interno. Desinstalar o Aplicativo exclui todos os dados locais. Você também pode apagar logs ou excluir nós / assinaturas a qualquer momento no Aplicativo. Para solicitações ou dúvidas sobre privacidade, contate <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>
 <h2>7. Privacidade de crianças</h2>
 <p>O Aplicativo é uma ferramenta de rede não projetada para crianças e não coleta intencionalmente informações pessoais de nenhum usuário, incluindo crianças.</p>
 <h2>8. Alterações e contato</h2>
 <p>Atualizações desta política serão publicadas nesta página com a data de vigência revisada. Para dúvidas ou sugestões, envie e-mail para: <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>`
     },
     ru: {
-      label: 'Русский',
       title: 'Политика конфиденциальности',
       updated: 'Дата вступления в силу: 6 декабря 2026 г.',
       otherLabel: 'Условия использования',
       otherHref: 'terms.html',
       html: `
-<p>Velox VPN («Приложение») — локальный клиент VPN / прокси. Настоящая политика объясняет, как Приложение обращается с вашей информацией. Главный принцип: <strong>все данные остаются на вашем устройстве; мы не собираем и не передаём никакую личную информацию.</strong> Учётная запись и регистрация не требуются.</p>
-<h2>1. Что мы не собираем</h2>
+<p>Velox VPN («Приложение») — локальный клиент VPN / прокси. Настоящая политика объясняет, как Приложение обращается с вашей информацией. Главный принцип: <strong>ваши узлы, подписки, настройки и трафик остаются на вашем устройстве; мы собираем лишь ограниченную обезличенную статистику использования и отчёты о сбоях через Google Firebase для повышения стабильности и никогда не собираем историю просмотров или содержимое трафика.</strong> Учётная запись и регистрация не требуются.</p>
+<h2>1. Что мы собираем и что никогда не собираем</h2>
+<p>Чтобы постоянно повышать стабильность, Приложение использует Google Firebase для ограниченной аналитики и отчётов о сбоях:</p>
 <ul>
-<li>Никакие персональные данные (имя, номер телефона, e-mail, идентификаторы устройства и т. п.).</li>
-<li>Никаких SDK аналитики, рекламы и отчётов о сбоях.</li>
-<li>История просмотров и содержимое трафика никогда не записываются и не передаются.</li>
+<li><strong>Статистика использования (Firebase Analytics)</strong>: идентификатор экземпляра приложения, модель устройства, версия ОС, версия приложения, примерный регион (определяется по IP-адресу) и события в приложении, например запуски сессий.</li>
+<li><strong>Отчёты о сбоях (Firebase Crashlytics)</strong>: стеки вызовов сбоев, состояние устройства и версия приложения на момент сбоя.</li>
+</ul>
+<p>Эти данные обрабатываются Google от нашего имени (см. <a href="https://policies.google.com/privacy" rel="noopener">политику конфиденциальности Google</a>); они не содержат истории просмотров или содержимого трафика, не используются для рекламы и не продаются третьим лицам.</p>
+<p>Мы никогда не собираем:</p>
+<ul>
+<li>Персональные данные (имя, номер телефона, e-mail и т. п.).</li>
+<li>Историю просмотров или содержимое трафика — они никогда не записываются и не передаются.</li>
+<li>Рекламные идентификаторы; в Приложении нет рекламных SDK.</li>
 </ul>
 <h2>2. Данные, хранящиеся локально</h2>
 <p>Следующие данные хранятся только в приватном каталоге Приложения на вашем устройстве и удаляются при удалении Приложения:</p>
@@ -682,6 +761,7 @@
 <li>Получение подписок с <strong>указанных вами серверов подписок</strong> (ручные обновления, а также необязательные периодические фоновые обновления через Android WorkManager с заданным вами интервалом; отключается в настройках).</li>
 <li>Загрузка данных маршрутизации GEO из сторонних источников (по умолчанию — проект Loyalsoldier/v2ray-rules-dat через CDN jsDelivr; URL можно изменить). Такие третьи стороны могут получать стандартную информацию запроса, например ваш IP-адрес; это регулируется их собственными политиками конфиденциальности.</li>
 <li>Покупки в приложении (разблокировка Pro) полностью обрабатываются <strong>Google Play</strong>; Приложение лишь запрашивает статус покупки у Google Play.</li>
+<li>Передача в <strong>Google Firebase</strong> ограниченных статистических данных и данных о сбоях, описанных в разделе 1.</li>
 </ul>
 <h2>4. Разрешения</h2>
 <table>
@@ -697,28 +777,35 @@
 <li><strong>Серверы подписок</strong>: настраиваются вами; за их обращение с данными отвечают их операторы. Используйте только надёжные источники.</li>
 <li><strong>Источники данных GEO</strong>: сторонние CDN / проекты с открытым кодом, обращение только при загрузке файлов данных.</li>
 <li><strong>Google Play Billing</strong>: обрабатывает оплату разблокировки Pro. Мы никогда не получаем и не храним вашу платёжную информацию. См. <a href="https://policies.google.com/privacy" rel="noopener">политику конфиденциальности Google</a>.</li>
+<li><strong>Google Firebase (Analytics &amp; Crashlytics)</strong>: обрабатывает статистику использования и отчёты о сбоях, описанные в разделе 1. См. <a href="https://policies.google.com/privacy" rel="noopener">политику конфиденциальности Google</a>.</li>
 <li><strong>Компоненты с открытым кодом</strong>: список компонентов и лицензий — в Приложении: «Настройки → Прочее → Лицензии открытого ПО».</li>
 </ul>
 <h2>6. Безопасность, хранение и удаление данных</h2>
-<p>Данные хранятся в приватном хранилище Приложения под защитой песочницы Android. Мы не управляем серверами и не ведём учётных записей, поэтому серверных данных о вас не существует. Журналы подключений автоматически обрезаются по внутреннему скользящему лимиту. Удаление Приложения стирает все локальные данные. Вы также можете в любой момент очистить журналы или удалить узлы / подписки в Приложении. По вопросам конфиденциальности пишите на <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>
+<p>Данные хранятся в приватном хранилище Приложения под защитой песочницы Android. Мы не управляем серверами и не ведём учётных записей; за исключением ограниченных статистических данных и данных о сбоях, обрабатываемых Google Firebase и описанных в разделе 1, мы не храним серверных данных о вас. Журналы подключений автоматически обрезаются по внутреннему скользящему лимиту. Удаление Приложения стирает все локальные данные. Вы также можете в любой момент очистить журналы или удалить узлы / подписки в Приложении. По вопросам конфиденциальности пишите на <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>
 <h2>7. Конфиденциальность детей</h2>
 <p>Приложение — сетевой инструмент, не предназначенный для детей, и оно сознательно не собирает личную информацию ни у кого, включая детей.</p>
 <h2>8. Изменения и контакты</h2>
 <p>Обновления политики публикуются на этой странице с изменённой датой вступления в силу. Вопросы и предложения направляйте на: <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>`
     },
     vi: {
-      label: 'Tiếng Việt',
       title: 'Chính sách bảo mật',
       updated: 'Ngày hiệu lực: 6 tháng 12 năm 2026',
       otherLabel: 'Điều khoản dịch vụ',
       otherHref: 'terms.html',
       html: `
-<p>Velox VPN ("Ứng dụng") là công cụ máy khách VPN / proxy chạy cục bộ. Chính sách này giải thích cách Ứng dụng xử lý thông tin của bạn. Nguyên tắc cốt lõi: <strong>mọi dữ liệu chỉ nằm trên thiết bị của bạn; chúng tôi không thu thập hay tải lên bất kỳ thông tin cá nhân nào.</strong> Không cần tài khoản hay đăng ký.</p>
-<h2>1. Những gì chúng tôi không thu thập</h2>
+<p>Velox VPN ("Ứng dụng") là công cụ máy khách VPN / proxy chạy cục bộ. Chính sách này giải thích cách Ứng dụng xử lý thông tin của bạn. Nguyên tắc cốt lõi: <strong>các nút, đăng ký, cài đặt và lưu lượng của bạn chỉ nằm trên thiết bị của bạn; chúng tôi chỉ thu thập thống kê sử dụng và báo cáo sự cố giới hạn, đã khử nhận dạng thông qua Google Firebase để cải thiện độ ổn định, và tuyệt đối không thu thập lịch sử duyệt web hay nội dung lưu lượng của bạn.</strong> Không cần tài khoản hay đăng ký.</p>
+<h2>1. Những gì chúng tôi thu thập và tuyệt đối không thu thập</h2>
+<p>Để liên tục cải thiện độ ổn định, Ứng dụng sử dụng Google Firebase cho phân tích và báo cáo sự cố ở mức giới hạn:</p>
 <ul>
-<li>Không thu thập thông tin nhận dạng cá nhân (tên, số điện thoại, email, mã định danh thiết bị, v.v.).</li>
-<li>Không có SDK phân tích, không SDK quảng cáo, không báo cáo sự cố.</li>
-<li>Lịch sử duyệt web và nội dung lưu lượng của bạn không bao giờ bị ghi lại hay tải lên.</li>
+<li><strong>Thống kê sử dụng (Firebase Analytics)</strong>: mã định danh phiên bản ứng dụng, kiểu thiết bị, phiên bản hệ điều hành, phiên bản ứng dụng, khu vực ước chừng (suy ra từ địa chỉ IP) và các sự kiện trong ứng dụng như bắt đầu phiên.</li>
+<li><strong>Báo cáo sự cố (Firebase Crashlytics)</strong>: dấu vết ngăn xếp sự cố, trạng thái thiết bị và phiên bản ứng dụng tại thời điểm xảy ra sự cố.</li>
+</ul>
+<p>Dữ liệu này được Google xử lý thay mặt chúng tôi (xem <a href="https://policies.google.com/privacy" rel="noopener">Chính sách bảo mật của Google</a>); không chứa lịch sử duyệt web hay nội dung lưu lượng, không dùng cho quảng cáo và không bán cho bên thứ ba.</p>
+<p>Chúng tôi tuyệt đối không thu thập:</p>
+<ul>
+<li>Thông tin nhận dạng cá nhân (tên, số điện thoại, email, v.v.).</li>
+<li>Lịch sử duyệt web hay nội dung lưu lượng của bạn — không bao giờ bị ghi lại hay tải lên.</li>
+<li>Mã định danh quảng cáo; Ứng dụng không chứa SDK quảng cáo.</li>
 </ul>
 <h2>2. Dữ liệu lưu trữ cục bộ</h2>
 <p>Các dữ liệu sau chỉ được lưu trong thư mục riêng của Ứng dụng trên thiết bị và bị xóa khi gỡ cài đặt:</p>
@@ -737,6 +824,7 @@
 <li>Lấy nội dung đăng ký từ <strong>máy chủ đăng ký bạn nhập</strong> (cập nhật thủ công, cùng cập nhật nền định kỳ tùy chọn qua Android WorkManager theo chu kỳ bạn đặt; có thể tắt trong Cài đặt).</li>
 <li>Tải dữ liệu định tuyến GEO từ nguồn bên thứ ba (mặc định: dự án Loyalsoldier/v2ray-rules-dat qua CDN jsDelivr; có thể tùy chỉnh URL). Bên thứ ba đó có thể nhận thông tin yêu cầu thông thường như địa chỉ IP của bạn, chịu sự điều chỉnh của chính sách bảo mật riêng của họ.</li>
 <li>Giao dịch mua trong ứng dụng (mở khóa Pro) do <strong>Google Play</strong> xử lý hoàn toàn; Ứng dụng chỉ truy vấn trạng thái mua hàng từ Google Play.</li>
+<li>Tải lên <strong>Google Firebase</strong> dữ liệu thống kê và sự cố giới hạn được mô tả tại Mục 1.</li>
 </ul>
 <h2>4. Quyền</h2>
 <table>
@@ -752,29 +840,36 @@
 <li><strong>Máy chủ đăng ký</strong>: do bạn tự cấu hình; việc xử lý dữ liệu thuộc trách nhiệm của đơn vị vận hành máy chủ đó. Chỉ dùng nguồn bạn tin cậy.</li>
 <li><strong>Nguồn dữ liệu GEO</strong>: CDN / dự án mã nguồn mở bên thứ ba, chỉ truy cập khi tải tệp dữ liệu.</li>
 <li><strong>Google Play Billing</strong>: xử lý thanh toán mở khóa Pro. Chúng tôi không bao giờ nhận hay lưu trữ thông tin thanh toán của bạn. Xem <a href="https://policies.google.com/privacy" rel="noopener">Chính sách bảo mật của Google</a>.</li>
+<li><strong>Google Firebase (Analytics &amp; Crashlytics)</strong>: xử lý thống kê sử dụng và báo cáo sự cố được mô tả tại Mục 1. Xem <a href="https://policies.google.com/privacy" rel="noopener">Chính sách bảo mật của Google</a>.</li>
 <li><strong>Thành phần mã nguồn mở</strong>: xem "Cài đặt → Khác → Giấy phép mã nguồn mở" trong Ứng dụng để biết thành phần và giấy phép.</li>
 </ul>
 <h2>6. Bảo mật, lưu giữ và xóa dữ liệu</h2>
-<p>Dữ liệu được giữ trong bộ nhớ riêng của Ứng dụng, được bảo vệ bởi sandbox Android. Chúng tôi không vận hành máy chủ và không có tài khoản người dùng, nên không tồn tại dữ liệu về bạn ở phía máy chủ. Nhật ký kết nối được tự động cắt theo giới hạn cuộn trong ứng dụng. Gỡ cài đặt Ứng dụng sẽ xóa toàn bộ dữ liệu cục bộ. Bạn cũng có thể xóa nhật ký hoặc xóa nút / đăng ký bất cứ lúc nào trong Ứng dụng. Mọi yêu cầu hoặc thắc mắc về quyền riêng tư, vui lòng liên hệ <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>
+<p>Dữ liệu được giữ trong bộ nhớ riêng của Ứng dụng, được bảo vệ bởi sandbox Android. Chúng tôi không vận hành máy chủ và không có tài khoản người dùng; ngoại trừ dữ liệu thống kê và sự cố giới hạn do Google Firebase xử lý được mô tả tại Mục 1, chúng tôi không lưu giữ dữ liệu về bạn ở phía máy chủ. Nhật ký kết nối được tự động cắt theo giới hạn cuộn trong ứng dụng. Gỡ cài đặt Ứng dụng sẽ xóa toàn bộ dữ liệu cục bộ. Bạn cũng có thể xóa nhật ký hoặc xóa nút / đăng ký bất cứ lúc nào trong Ứng dụng. Mọi yêu cầu hoặc thắc mắc về quyền riêng tư, vui lòng liên hệ <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>
 <h2>7. Quyền riêng tư của trẻ em</h2>
 <p>Ứng dụng là công cụ mạng không được thiết kế cho trẻ em và không cố ý thu thập thông tin cá nhân của bất kỳ người dùng nào, kể cả trẻ em.</p>
 <h2>8. Thay đổi và liên hệ</h2>
 <p>Các cập nhật của chính sách này sẽ được công bố trên trang này kèm ngày hiệu lực sửa đổi. Mọi câu hỏi hoặc góp ý, gửi email tới: <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>`
     },
     ar: {
-      label: 'العربية',
       title: 'سياسة الخصوصية',
       updated: 'تاريخ السريان: 6 ديسمبر 2026',
       otherLabel: 'شروط الخدمة',
       otherHref: 'terms.html',
       dir: 'rtl',
       html: `
-<p>Velox VPN («التطبيق») هو أداة عميل VPN / وكيل تعمل محليًا. توضح هذه السياسة كيفية تعامل التطبيق مع معلوماتك. المبدأ الأساسي: <strong>جميع البيانات تبقى على جهازك؛ نحن لا نجمع ولا نرفع أي معلومات شخصية.</strong> لا يلزم إنشاء حساب أو التسجيل.</p>
-<h2>1. ما لا نجمعه</h2>
+<p>Velox VPN («التطبيق») هو أداة عميل VPN / وكيل تعمل محليًا. توضح هذه السياسة كيفية تعامل التطبيق مع معلوماتك. المبدأ الأساسي: <strong>تبقى العقد والاشتراكات والإعدادات وحركة البيانات على جهازك؛ نحن نجمع فقط إحصاءات استخدام وتقارير أعطال محدودة ومجهولة الهوية عبر Google Firebase لتحسين الاستقرار، ولا نجمع أبدًا سجل التصفح أو محتوى حركة البيانات الخاصة بك.</strong> لا يلزم إنشاء حساب أو التسجيل.</p>
+<h2>1. ما نجمعه وما لا نجمعه أبدًا</h2>
+<p>لمواصلة تحسين الاستقرار، يستخدم التطبيق Google Firebase لتحليلات وتقارير أعطال محدودة:</p>
 <ul>
-<li>لا نجمع أي معلومات هوية شخصية (الاسم، رقم الهاتف، البريد الإلكتروني، معرّفات الجهاز، إلخ).</li>
-<li>لا توجد حزم تحليلات ولا حزم إعلانات ولا تقارير أعطال.</li>
-<li>لا يتم أبدًا تسجيل سجل التصفح أو محتوى حركة البيانات الخاصة بك أو رفعها.</li>
+<li><strong>إحصاءات الاستخدام (Firebase Analytics)</strong>: معرّف نسخة التطبيق، طراز الجهاز، إصدار النظام، إصدار التطبيق، المنطقة التقريبية (المستنتجة من عنوان IP)، وأحداث داخل التطبيق مثل بدء الجلسات.</li>
+<li><strong>تقارير الأعطال (Firebase Crashlytics)</strong>: آثار مكدس الأعطال، حالة الجهاز وإصدار التطبيق وقت حدوث العطل.</li>
+</ul>
+<p>تعالج Google هذه البيانات نيابة عنا (راجع <a href="https://policies.google.com/privacy" rel="noopener">سياسة خصوصية Google</a>)؛ وهي لا تتضمن سجل التصفح أو محتوى حركة البيانات، ولا تُستخدم للإعلانات ولا تُباع لأطراف خارجية.</p>
+<p>نحن لا نجمع أبدًا:</p>
+<ul>
+<li>معلومات الهوية الشخصية (الاسم، رقم الهاتف، البريد الإلكتروني، إلخ).</li>
+<li>سجل التصفح أو محتوى حركة البيانات الخاصة بك — لا يُسجَّل ولا يُرفع أبدًا.</li>
+<li>معرّفات الإعلانات؛ لا يحتوي التطبيق على أي حزم إعلانية.</li>
 </ul>
 <h2>2. البيانات المخزنة محليًا</h2>
 <p>تُخزَّن البيانات التالية فقط في الدليل الخاص بالتطبيق على جهازك وتُحذف عند إلغاء التثبيت:</p>
@@ -793,6 +888,7 @@
 <li>جلب الاشتراكات من <strong>خوادم الاشتراك التي تدخلها</strong> (تحديثات يدوية، بالإضافة إلى تحديثات خلفية دورية اختيارية عبر Android WorkManager بالفترة التي تحددها؛ يمكن تعطيلها في الإعدادات).</li>
 <li>تنزيل بيانات التوجيه GEO من مصادر خارجية (الافتراضي: مشروع Loyalsoldier/v2ray-rules-dat عبر شبكة jsDelivr؛ يمكن تخصيص الرابط). قد تتلقى هذه الجهات معلومات الطلب المعتادة مثل عنوان IP الخاص بك، ويخضع ذلك لسياسات الخصوصية الخاصة بها.</li>
 <li>تتم معالجة عمليات الشراء داخل التطبيق (فتح Pro) بالكامل عبر <strong>Google Play</strong>؛ التطبيق يستعلم فقط عن حالة شرائك من Google Play.</li>
+<li>رفع بيانات الإحصاءات والأعطال المحدودة الموضحة في القسم 1 إلى <strong>Google Firebase</strong>.</li>
 </ul>
 <h2>4. الأذونات</h2>
 <table>
@@ -808,17 +904,17 @@
 <li><strong>خوادم الاشتراك</strong>: تهيئها بنفسك؛ وتقع ممارسات البيانات الخاصة بها على عاتق مشغّليها. استخدم فقط المصادر التي تثق بها.</li>
 <li><strong>مصادر بيانات GEO</strong>: شبكات توصيل / مشاريع مفتوحة المصدر تابعة لجهات خارجية، يتم الوصول إليها فقط عند تنزيل ملفات البيانات.</li>
 <li><strong>Google Play Billing</strong>: يعالج دفع ثمن فتح Pro. نحن لا نتلقى أبدًا معلومات الدفع الخاصة بك ولا نخزنها. راجع <a href="https://policies.google.com/privacy" rel="noopener">سياسة خصوصية Google</a>.</li>
+<li><strong>Google Firebase (Analytics &amp; Crashlytics)</strong>: يعالج إحصاءات الاستخدام وتقارير الأعطال الموضحة في القسم 1. راجع <a href="https://policies.google.com/privacy" rel="noopener">سياسة خصوصية Google</a>.</li>
 <li><strong>المكونات مفتوحة المصدر</strong>: راجع «الإعدادات → أخرى → تراخيص المصادر المفتوحة» داخل التطبيق للاطلاع على المكونات وتراخيصها.</li>
 </ul>
 <h2>6. أمان البيانات والاحتفاظ بها وحذفها</h2>
-<p>تُحفظ البيانات في التخزين الخاص بالتطبيق المحمي ببيئة Android المعزولة. نحن لا نشغّل خوادم ولا نمتلك حسابات مستخدمين، لذا لا توجد أي بيانات عنك على أي خادم. تُقتطع سجلات الاتصال تلقائيًا وفق حد متداول داخل التطبيق. يؤدي إلغاء تثبيت التطبيق إلى حذف جميع البيانات المحلية. يمكنك أيضًا مسح السجلات أو حذف العقد / الاشتراكات في أي وقت من داخل التطبيق. لأي طلبات أو استفسارات تتعلق بالخصوصية، تواصل عبر <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>
+<p>تُحفظ البيانات في التخزين الخاص بالتطبيق المحمي ببيئة Android المعزولة. نحن لا نشغّل خوادم ولا نمتلك حسابات مستخدمين؛ وباستثناء بيانات الإحصاءات والأعطال المحدودة التي تعالجها Google Firebase والموضحة في القسم 1، لا نحتفظ بأي بيانات عنك على أي خادم. تُقتطع سجلات الاتصال تلقائيًا وفق حد متداول داخل التطبيق. يؤدي إلغاء تثبيت التطبيق إلى حذف جميع البيانات المحلية. يمكنك أيضًا مسح السجلات أو حذف العقد / الاشتراكات في أي وقت من داخل التطبيق. لأي طلبات أو استفسارات تتعلق بالخصوصية، تواصل عبر <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>
 <h2>7. خصوصية الأطفال</h2>
 <p>التطبيق أداة شبكات غير مصممة للأطفال، وهو لا يجمع عن قصد أي معلومات شخصية من أي مستخدم، بما في ذلك الأطفال.</p>
 <h2>8. التغييرات والتواصل</h2>
 <p>ستُنشر تحديثات هذه السياسة على هذه الصفحة مع تاريخ سريان محدّث. للأسئلة أو الاقتراحات، راسلنا على: <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>`
     },
   };
-  var ORDER = ['en', 'zh', 'zh-TW', 'fr', 'de', 'it', 'es', 'pt', 'ru', 'ja', 'ko', 'vi', 'ar'];
 
   // 归一化语言码：zh-CN/zh-Hans → zh，zh-TW/HK/MO/Hant → zh-TW，其余去地区码后查字典
   function normalize(raw) {
@@ -843,17 +939,10 @@
     return 'en';
   }
 
-  // 显式主题参数：跨页链接与地址栏改写时保留，保证 app 内主题不丢
+  // 显式主题参数：跨页链接保留，保证 app 内主题不丢
   var themeM = /[?&]theme=(dark|light)/.exec(location.search);
   var themeQs = themeM ? '&theme=' + themeM[1] : '';
   var current = detect();
-  var select = document.getElementById('lang-select');
-  ORDER.forEach(function (code) {
-    var opt = document.createElement('option');
-    opt.value = code;
-    opt.textContent = I18N[code].label;
-    select.appendChild(opt);
-  });
 
   function render() {
     var d = I18N[current];
@@ -866,17 +955,7 @@
     document.getElementById('foot').innerHTML =
       '© 2026 Velox VPN · <a href="' + d.otherHref + '?lang=' +
       encodeURIComponent(current) + themeQs + '">' + d.otherLabel + '</a>';
-    select.value = current;
   }
-
-  function setLang(code) {
-    current = code;
-    try { localStorage.setItem(KEY, code); } catch (e) {}
-    try { history.replaceState(null, '', '?lang=' + encodeURIComponent(code) + themeQs); } catch (e) {}
-    render();
-  }
-
-  select.addEventListener('change', function () { setLang(select.value); });
   render();
 })();
 </script>
