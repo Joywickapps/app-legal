@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volant VPN</title>
+<script>
+// 主题初始化：?theme=dark|light 优先（app 内传入），否则跟随系统偏好；提前执行避免闪色
+(function () {
+  var m = /[?&]theme=(dark|light)/.exec(location.search);
+  var dark = m ? m[1] === 'dark'
+    : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+})();
+</script>
+<style>
+  /* 浅色配色，与 app 内 Light 调色板一致 */
+  :root {
+    --bg: #f6fbf7;
+    --card: #fbfdfb;
+    --text: #101913;
+    --muted: #4c5b51;
+    --line: #d5e0d8;
+    --accent: #149e4c;
+  }
+  /* 深色配色，与 app 内 Dark 调色板一致；由 head 中的主题脚本切换 */
+  :root[data-theme="dark"] {
+    --bg: #070c0a;
+    --card: #0e1512;
+    --text: #e9f6ee;
+    --muted: #8fa697;
+    --line: #1d2b23;
+    --accent: #22e55e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans", sans-serif;
+  }
+  #lang-select {
+    position: fixed; top: 16px; inset-inline-end: 16px; z-index: 10;
+    border: 1px solid var(--line); border-radius: 8px;
+    background: var(--card); color: var(--text);
+    padding: 6px 10px; font-size: 13px; font-family: inherit;
+    max-width: 45vw; cursor: pointer;
+  }
+  .card {
+    text-align: center; padding: 40px 32px; margin: 24px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  }
+  .mark { font-size: 72px; font-weight: 800; line-height: 1; color: var(--accent); }
+  h1 { font-size: 28px; margin: 12px 0 6px; letter-spacing: 0.5px; }
+  p { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+  nav { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  a {
+    color: var(--accent); text-decoration: none; font-size: 15px;
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 10px 22px;
+  }
+  a:hover { background: var(--bg); }
+</style>
+</head>
+<body>
+<select id="lang-select" aria-label="Language"></select>
+<div class="card">
+  <div class="mark">V</div>
+  <h1>Volant VPN</h1>
+  <p id="tagline"></p>
+  <nav>
+    <a id="link-terms" href="terms.html"></a>
+    <a id="link-privacy" href="privacy.html"></a>
+  </nav>
+</div>
+
+<script>
+(function () {
+  var KEY = 'volantvpn-lang';
+  // 各语言文案字典：label 为下拉菜单里的母语名
+  var I18N = {
+    en: {
+      label: 'English',
+      tagline: 'Local VPN / proxy client',
+      termsLabel: 'Terms of Service',
+      privacyLabel: 'Privacy Policy'
+    },
+    zh: {
+      label: '简体中文',
+      tagline: '本地 VPN / 代理客户端',
+      termsLabel: '用户协议',
+      privacyLabel: '隐私政策'
+    },
+    'zh-TW': {
+      label: '繁體中文',
+      tagline: '本地 VPN / 代理用戶端',
+      termsLabel: '使用者協議',
+      privacyLabel: '隱私政策'
+    },
+    fr: {
+      label: 'Français',
+      tagline: 'Client VPN / proxy local',
+      termsLabel: 'Conditions d’utilisation',
+      privacyLabel: 'Politique de confidentialité'
+    },
+    de: {
+      label: 'Deutsch',
+      tagline: 'Lokaler VPN-/Proxy-Client',
+      termsLabel: 'Nutzungsbedingungen',
+      privacyLabel: 'Datenschutzerklärung'
+    },
+    it: {
+      label: 'Italiano',
+      tagline: 'Client VPN / proxy locale',
+      termsLabel: 'Termini di servizio',
+      privacyLabel: 'Informativa sulla privacy'
+    },
+    es: {
+      label: 'Español',
+      tagline: 'Cliente de VPN / proxy local',
+      termsLabel: 'Términos de servicio',
+      privacyLabel: 'Política de privacidad'
+    },
+    pt: {
+      label: 'Português',
+      tagline: 'Cliente de VPN / proxy local',
+      termsLabel: 'Termos de Serviço',
+      privacyLabel: 'Política de Privacidade'
+    },
+    ru: {
+      label: 'Русский',
+      tagline: 'Локальный VPN/прокси-клиент',
+      termsLabel: 'Условия использования',
+      privacyLabel: 'Политика конфиденциальности'
+    },
+    ja: {
+      label: '日本語',
+      tagline: 'ローカル VPN / プロキシクライアント',
+      termsLabel: '利用規約',
+      privacyLabel: 'プライバシーポリシー'
+    },
+    ko: {
+      label: '한국어',
+      tagline: '로컬 VPN / 프록시 클라이언트',
+      termsLabel: '이용약관',
+      privacyLabel: '개인정보 처리방침'
+    },
+    vi: {
+      label: 'Tiếng Việt',
+      tagline: 'Máy khách VPN / proxy cục bộ',
+      termsLabel: 'Điều khoản dịch vụ',
+      privacyLabel: 'Chính sách bảo mật'
+    },
+    ar: {
+      label: 'العربية',
+      tagline: 'عميل VPN / بروكسي محلي',
+      termsLabel: 'شروط الخدمة',
+      privacyLabel: 'سياسة الخصوصية',
+      dir: 'rtl'
+    }
+  };
+  var ORDER = ['en', 'zh', 'zh-TW', 'fr', 'de', 'it', 'es', 'pt', 'ru', 'ja', 'ko', 'vi', 'ar'];
+
+  // 归一化语言码：zh-CN/zh-Hans → zh，zh-TW/HK/MO/Hant → zh-TW，其余去地区码后查字典
+  function normalize(raw) {
+    if (!raw) return null;
+    var lower = String(raw).replace('_', '-').toLowerCase();
+    if (lower.indexOf('zh') === 0) {
+      return /tw|hk|mo|hant/.test(lower) ? 'zh-TW' : 'zh';
+    }
+    var base = lower.split('-')[0];
+    return I18N[base] ? base : null;
+  }
+
+  // 优先级：URL 参数 > localStorage 记忆 > 默认英语
+  function detect() {
+    var m = /[?&]lang=([^&]+)/.exec(location.search);
+    var fromUrl = m ? normalize(decodeURIComponent(m[1])) : null;
+    if (fromUrl) return fromUrl;
+    try {
+      var saved = normalize(localStorage.getItem(KEY));
+      if (saved) return saved;
+    } catch (e) {}
+    return 'en';
+  }
+
+  // 显式主题参数：跨页链接与地址栏改写时保留，保证 app 内主题不丢
+  var themeM = /[?&]theme=(dark|light)/.exec(location.search);
+  var themeQs = themeM ? '&theme=' + themeM[1] : '';
+  var current = detect();
+  var select = document.getElementById('lang-select');
+  ORDER.forEach(function (code) {
+    var opt = document.createElement('option');
+    opt.value = code;
+    opt.textContent = I18N[code].label;
+    select.appendChild(opt);
+  });
+
+  function render() {
+    var d = I18N[current];
+    document.documentElement.lang = current;
+    document.documentElement.dir = d.dir || 'ltr';
+    document.title = 'Volant VPN';
+    document.getElementById('tagline').textContent = d.tagline;
+    var terms = document.getElementById('link-terms');
+    var privacy = document.getElementById('link-privacy');
+    terms.textContent = d.termsLabel;
+    terms.href = 'terms.html?lang=' + encodeURIComponent(current) + themeQs;
+    privacy.textContent = d.privacyLabel;
+    privacy.href = 'privacy.html?lang=' + encodeURIComponent(current) + themeQs;
+    select.value = current;
+  }
+
+  function setLang(code) {
+    current = code;
+    try { localStorage.setItem(KEY, code); } catch (e) {}
+    try { history.replaceState(null, '', '?lang=' + encodeURIComponent(code) + themeQs); } catch (e) {}
+    render();
+  }
+
+  select.addEventListener('change', function () { setLang(select.value); });
+  render();
+})();
+</script>
+</body>
+</html>

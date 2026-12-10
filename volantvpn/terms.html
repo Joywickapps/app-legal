@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms of Service · Volant VPN</title>
+<script>
+// 主题初始化：?theme=dark|light 优先（app 内传入），否则跟随系统偏好；提前执行避免闪色
+(function () {
+  var m = /[?&]theme=(dark|light)/.exec(location.search);
+  var dark = m ? m[1] === 'dark'
+    : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+})();
+</script>
+<style>
+  /* 浅色配色，与 app 内 Light 调色板一致 */
+  :root {
+    --bg: #f6fbf7;
+    --card: #fbfdfb;
+    --text: #101913;
+    --muted: #4c5b51;
+    --line: #d5e0d8;
+    --accent: #149e4c;
+    --header-bg: rgba(251, 253, 251, 0.95);
+  }
+  /* 深色配色，与 app 内 Dark 调色板一致；由 head 中的主题脚本切换 */
+  :root[data-theme="dark"] {
+    --bg: #070c0a;
+    --card: #0e1512;
+    --text: #e9f6ee;
+    --muted: #8fa697;
+    --line: #1d2b23;
+    --accent: #22e55e;
+    --header-bg: rgba(14, 21, 18, 0.95);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans", sans-serif;
+    line-height: 1.75;
+    font-size: 15px;
+  }
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--header-bg);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar {
+    max-width: 780px; margin: 0 auto; padding: 12px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand { font-weight: 700; font-size: 15px; letter-spacing: 0.3px; }
+  .brand span { color: var(--accent); }
+  main {
+    max-width: 780px; margin: 24px auto 48px; padding: 32px 28px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  }
+  h1 { font-size: 24px; margin-bottom: 4px; }
+  .updated { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+  h2 {
+    font-size: 17px; margin: 26px 0 8px;
+    padding-inline-start: 10px; border-inline-start: 3px solid var(--accent);
+  }
+  p, li { color: var(--text); margin-bottom: 8px; }
+  ul { padding-inline-start: 22px; margin-bottom: 8px; }
+  a { color: var(--accent); word-break: break-all; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 14px; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: start; vertical-align: top; }
+  th { background: var(--bg); font-weight: 600; white-space: nowrap; }
+  footer {
+    max-width: 780px; margin: 0 auto 40px; padding: 0 20px;
+    color: var(--muted); font-size: 12.5px; text-align: center;
+  }
+  @media (max-width: 600px) { main { margin: 12px; padding: 22px 18px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><span>Volant VPN</span> · <span id="brand-doc"></span></div>
+  </div>
+</header>
+
+<main id="content"></main>
+
+<footer id="foot"></footer>
+
+<script>
+(function () {
+  var KEY = 'volantvpn-lang';
+  // 各语言文案字典：html 为正文（h1 与生效日期由渲染器统一输出）
+  var I18N = {
+    en: {
+      title: 'Terms of Service',
+      updated: 'Effective date: December 10, 2026',
+      otherLabel: 'Privacy Policy',
+      otherHref: 'privacy.html',
+      html: `
+<p>Welcome to Volant VPN (the "App"). Please read these terms carefully before use. By installing or using the App you agree to the following terms.</p>
+<h2>1. Nature of the Service</h2>
+<p>The App is a <strong>local VPN / proxy client tool running on your device</strong>, built on the open-source Xray core to forward traffic. The App <strong>does not provide any proxy servers, nodes, or network access services</strong>: all nodes, subscription URLs and the servers behind them are obtained, configured and owned by you. The App is not affiliated with, and has no partnership with, any third-party proxy service provider.</p>
+<h2>2. User Responsibilities</h2>
+<ul>
+<li>You must have a lawful right to use the nodes and subscriptions you configure, and comply with all applicable laws and regulations in your region and in the server's region.</li>
+<li>You must not use the App for any unlawful activity, including but not limited to infringing others' rights, distributing illegal content, or circumventing lawfully imposed network controls.</li>
+<li>You are solely responsible for any consequences arising from the nodes, subscription content, or network activities you configure.</li>
+</ul>
+<h2>3. Purchases &amp; Refunds</h2>
+<ul>
+<li>The Pro unlock is a <strong>one-time, non-consumable in-app purchase</strong> (product ID: pro_unlock).</li>
+<li>Payments are processed entirely by <strong>Google Play Billing</strong>; we never receive or store your payment information.</li>
+<li>Your purchase record is tied to your Google account and can be restored through Google Play after reinstalling the App.</li>
+<li>Refunds are handled in accordance with Google Play's refund policy.</li>
+<li>For any purchase issues, contact <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</li>
+</ul>
+<h2>4. Disclaimer</h2>
+<ul>
+<li>The App is provided "as is", without any express or implied warranty of availability, speed, stability, or fitness for a particular purpose.</li>
+<li>The App does not control the third-party servers you configure and is not responsible for their security, content, or privacy practices.</li>
+<li>To the maximum extent permitted by law, the developers shall not be liable for any direct or indirect damages (including data loss or business interruption) arising from the use or inability to use the App.</li>
+<li>GEO routing data is downloaded at runtime from third-party sources; its accuracy and timeliness are the responsibility of those sources.</li>
+</ul>
+<h2>5. Intellectual Property &amp; Open Source</h2>
+<p>The App incorporates multiple open-source components (including Xray-core). Copyright and license information is available in the App under "Settings → Other → Open Source Licenses". Each component is distributed under its own license terms.</p>
+<h2>6. Changes to These Terms</h2>
+<p>We may revise these terms from time to time. The revised version will be published on this page with an updated effective date. Continued use of the App after changes constitutes acceptance of the revised terms; if you do not agree, please stop using and uninstall the App.</p>
+<h2>7. Contact</h2>
+<p>For questions about these terms, email: <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>`
+    },
+    zh: {
+      title: '用户协议',
+      updated: '生效日期：2026 年 12 月 10 日',
+      otherLabel: '隐私政策',
+      otherHref: 'privacy.html',
+      html: `
+<p>欢迎使用 Volant VPN（以下简称「本应用」）。请在使用前仔细阅读本协议；安装或使用本应用即表示你同意以下条款。</p>
+<h2>一、服务性质</h2>
+<p>本应用是一款<strong>运行在你设备本地的 VPN / 代理客户端工具</strong>，基于开源 Xray 内核实现流量转发。本应用<strong>不提供任何代理服务器、节点或网络接入服务</strong>：所有节点、订阅链接及其背后的服务器均由你自行获取、配置并拥有使用权。本应用与任何第三方代理服务提供商无隶属或合作关系。</p>
+<h2>二、用户责任</h2>
+<ul>
+<li>你应确保对所使用的节点与订阅拥有合法的使用权，并遵守服务器所在及你所在地区的全部适用法律法规。</li>
+<li>你不得利用本应用从事任何违法违规活动，包括但不限于侵犯他人权益、传播违法信息或绕过依法实施的网络管理措施。</li>
+<li>因你配置的节点、订阅内容或网络行为引发的一切后果，由你自行承担。</li>
+</ul>
+<h2>三、购买与退款</h2>
+<ul>
+<li>Pro 解锁为<strong>一次性非消耗型应用内购买</strong>（商品 ID：pro_unlock）。</li>
+<li>支付完全由 <strong>Google Play Billing</strong> 处理，我们不接收或存储你的支付信息。</li>
+<li>购买记录绑定你的 Google 账号，重装应用后可通过 Google Play 恢复购买。</li>
+<li>退款按 Google Play 退款政策处理。</li>
+<li>如有购买问题，请联系 <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>。</li>
+</ul>
+<h2>四、免责声明</h2>
+<ul>
+<li>本应用按「现状」提供，不对连接的可用性、速度、稳定性或适用性作任何明示或暗示的担保。</li>
+<li>本应用不掌控你配置的第三方服务器，对其安全性、内容或隐私政策不承担责任。</li>
+<li>在法律允许的最大范围内，开发者不对因使用或无法使用本应用造成的任何直接或间接损失（包括数据丢失、业务中断等）承担责任。</li>
+<li>GEO 路由数据在运行时从第三方源下载，其准确性与及时性由数据源方负责。</li>
+</ul>
+<h2>五、知识产权与开源组件</h2>
+<p>本应用使用了多个开源组件（包括 Xray-core 等），相关版权与许可证信息请见应用内「设置 → 其他 → 开源许可」页面。各开源组件按其各自许可证条款分发。</p>
+<h2>六、协议更新</h2>
+<p>我们可能适时修订本协议，修订后的版本将在本页公布并更新生效日期。若你在协议变更后继续使用本应用，即视为接受修订后的条款；如不同意，请停止使用并卸载本应用。</p>
+<h2>七、联系我们</h2>
+<p>如对本协议有任何疑问，请发送邮件至：<a href="mailto:support@joywickapps.com">support@joywickapps.com</a>。</p>`
+    },
+    'zh-TW': {
+      title: '使用者協議',
+      updated: '生效日期：2026 年 12 月 10 日',
+      otherLabel: '隱私政策',
+      otherHref: 'privacy.html',
+      html: `
+<p>歡迎使用 Volant VPN（以下簡稱「本應用」）。請在使用前仔細閱讀本協議；安裝或使用本應用即表示你同意以下條款。</p>
+<h2>一、服務性質</h2>
+<p>本應用是一款<strong>執行在你裝置本機的 VPN / 代理用戶端工具</strong>，基於開源 Xray 核心實現流量轉發。本應用<strong>不提供任何代理伺服器、節點或網路接入服務</strong>：所有節點、訂閱連結及其背後的伺服器均由你自行取得、設定並擁有使用權。本應用與任何第三方代理服務供應商無隸屬或合作關係。</p>
+<h2>二、使用者責任</h2>
+<ul>
+<li>你應確保對所使用的節點與訂閱擁有合法的使用權，並遵守伺服器所在及你所在地區的全部適用法律法規。</li>
+<li>你不得利用本應用從事任何違法違規活動，包括但不限於侵犯他人權益、散布違法資訊或繞過依法實施的網路管理措施。</li>
+<li>因你設定的節點、訂閱內容或網路行為引發的一切後果，由你自行承擔。</li>
+</ul>
+<h2>三、購買與退款</h2>
+<ul>
+<li>Pro 解鎖為<strong>一次性非消耗型應用程式內購買</strong>（商品 ID：pro_unlock）。</li>
+<li>付款完全由 <strong>Google Play Billing</strong> 處理，我們不接收或儲存你的付款資訊。</li>
+<li>購買紀錄綁定你的 Google 帳號，重新安裝應用後可透過 Google Play 還原購買。</li>
+<li>退款依 Google Play 退款政策處理。</li>
+<li>如有購買問題，請聯絡 <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>。</li>
+</ul>
+<h2>四、免責聲明</h2>
+<ul>
+<li>本應用按「現狀」提供，不對連線的可用性、速度、穩定性或適用性作任何明示或暗示的擔保。</li>
+<li>本應用不掌控你設定的第三方伺服器，對其安全性、內容或隱私政策不承擔責任。</li>
+<li>在法律允許的最大範圍內，開發者不對因使用或無法使用本應用造成的任何直接或間接損失（包括資料遺失、業務中斷等）承擔責任。</li>
+<li>GEO 路由資料在執行時從第三方來源下載，其準確性與及時性由資料來源方負責。</li>
+</ul>
+<h2>五、智慧財產權與開源元件</h2>
+<p>本應用使用了多個開源元件（包括 Xray-core 等），相關版權與授權資訊請見應用內「設定 → 其他 → 開源授權」頁面。各開源元件依其各自授權條款散布。</p>
+<h2>六、協議更新</h2>
+<p>我們可能適時修訂本協議，修訂後的版本將在本頁公布並更新生效日期。若你在協議變更後繼續使用本應用，即視為接受修訂後的條款；如不同意，請停止使用並解除安裝本應用。</p>
+<h2>七、聯絡我們</h2>
+<p>如對本協議有任何疑問，請寄送郵件至：<a href="mailto:support@joywickapps.com">support@joywickapps.com</a>。</p>`
+    },
+    ja: {
+      title: '利用規約',
+      updated: '発効日：2026 年 12 月 10 日',
+      otherLabel: 'プライバシーポリシー',
+      otherHref: 'privacy.html',
+      html: `
+<p>Volant VPN（以下「本アプリ」）をご利用いただきありがとうございます。ご利用前に本規約を注意深くお読みください。本アプリをインストールまたは使用することにより、以下の条項に同意したものとみなされます。</p>
+<h2>1. サービスの性質</h2>
+<p>本アプリは、オープンソースの Xray コアに基づいてトラフィックを転送する、<strong>お使いの端末上でローカルに動作する VPN / プロキシクライアントツール</strong>です。本アプリは<strong>プロキシサーバー、ノード、ネットワーク接続サービスは一切提供しません</strong>。すべてのノード、サブスクリプション URL、およびその背後にあるサーバーは、あなた自身が取得・設定し、使用権を有するものです。本アプリは、いかなる第三者のプロキシサービス提供者とも提携・協力関係にありません。</p>
+<h2>2. ユーザーの責任</h2>
+<ul>
+<li>使用するノードとサブスクリプションについて適法な使用権を有していることを確認し、サーバーの所在地およびあなたの所在地のすべての適用法令を遵守してください。</li>
+<li>他人の権利の侵害、違法情報の配信、法令に基づき実施されているネットワーク管理措置の回避などを含むがこれらに限られない違法行為に、本アプリを利用してはなりません。</li>
+<li>あなたが設定したノード、サブスクリプションの内容、またはネットワーク行為に起因する一切の結果については、あなた自身が責任を負います。</li>
+</ul>
+<h2>3. 購入と返金</h2>
+<ul>
+<li>Pro のアンロックは<strong>買い切り型（非消費型）のアプリ内課金</strong>です（プロダクト ID：pro_unlock）。</li>
+<li>支払いはすべて <strong>Google Play Billing</strong> によって処理され、当社が支払い情報を受信・保存することはありません。</li>
+<li>購入記録はあなたの Google アカウントに紐付けられており、アプリの再インストール後は Google Play を通じて購入を復元できます。</li>
+<li>返金は Google Play の返金ポリシーに従って処理されます。</li>
+<li>購入に関する問題は <a href="mailto:support@joywickapps.com">support@joywickapps.com</a> までご連絡ください。</li>
+</ul>
+<h2>4. 免責事項</h2>
+<ul>
+<li>本アプリは「現状のまま」提供され、接続の可用性、速度、安定性、または特定目的への適合性について、明示・黙示を問わずいかなる保証も行いません。</li>
+<li>本アプリはあなたが設定した第三者のサーバーを管理しておらず、そのセキュリティ、コンテンツ、プライバシー慣行について責任を負いません。</li>
+<li>法律で認められる最大限の範囲において、開発者は本アプリの使用または使用不能に起因する直接的・間接的な損害（データの喪失、事業の中断などを含む）について一切の責任を負いません。</li>
+<li>GEO ルーティングデータは実行時に第三者のソースからダウンロードされ、その正確性と適時性はデータソース側の責任となります。</li>
+</ul>
+<h2>5. 知的財産権とオープンソースコンポーネント</h2>
+<p>本アプリは複数のオープンソースコンポーネント（Xray-core など）を使用しています。著作権およびライセンス情報は、アプリ内の「設定 → その他 → オープンソースライセンス」ページでご確認ください。各コンポーネントはそれぞれのライセンス条項に従って配布されます。</p>
+<h2>6. 規約の変更</h2>
+<p>当社は本規約を随時改定することがあります。改定版は本ページで公開し、発効日を更新します。変更後も本アプリの使用を継続した場合、改定後の条項に同意したものとみなされます。同意できない場合は、使用を中止して本アプリをアンインストールしてください。</p>
+<h2>7. お問い合わせ</h2>
+<p>本規約に関するご質問は、<a href="mailto:support@joywickapps.com">support@joywickapps.com</a> までメールでお問い合わせください。</p>`
+    },
+    ko: {
+      title: '이용약관',
+      updated: '시행일: 2026년 12월 10일',
+      otherLabel: '개인정보 처리방침',
+      otherHref: 'privacy.html',
+      html: `
+<p>Volant VPN(이하 "본 앱")을 이용해 주셔서 감사합니다. 사용 전에 본 약관을 주의 깊게 읽어 주세요. 본 앱을 설치하거나 사용하면 다음 조항에 동의하는 것으로 간주됩니다.</p>
+<h2>1. 서비스의 성격</h2>
+<p>본 앱은 오픈소스 Xray 코어를 기반으로 트래픽을 전달하는, <strong>귀하의 기기에서 로컬로 실행되는 VPN / 프록시 클라이언트 도구</strong>입니다. 본 앱은 <strong>어떠한 프록시 서버, 노드 또는 네트워크 접속 서비스도 제공하지 않습니다</strong>. 모든 노드, 구독 URL 및 그 이면의 서버는 귀하가 직접 취득하고 구성하며 사용 권한을 보유합니다. 본 앱은 어떠한 제3자 프록시 서비스 제공업체와도 제휴 또는 협력 관계가 없습니다.</p>
+<h2>2. 이용자의 책임</h2>
+<ul>
+<li>귀하는 사용하는 노드와 구독에 대한 적법한 사용 권한을 확보하고, 서버 소재지 및 귀하 거주 지역의 모든 관련 법령을 준수해야 합니다.</li>
+<li>타인의 권리 침해, 불법 정보 유포, 법에 따라 시행되는 네트워크 관리 조치의 우회 등을 포함하되 이에 국한되지 않는 불법 활동에 본 앱을 이용해서는 안 됩니다.</li>
+<li>귀하가 구성한 노드, 구독 콘텐츠 또는 네트워크 활동으로 인해 발생하는 모든 결과에 대한 책임은 귀하 본인에게 있습니다.</li>
+</ul>
+<h2>3. 구매 및 환불</h2>
+<ul>
+<li>Pro 잠금 해제는 <strong>일회성 비소모성 인앱 구매</strong>입니다(상품 ID: pro_unlock).</li>
+<li>결제는 전적으로 <strong>Google Play Billing</strong>에서 처리하며, 당사는 결제 정보를 수신하거나 저장하지 않습니다.</li>
+<li>구매 기록은 귀하의 Google 계정에 연결되어 있으며, 앱 재설치 후 Google Play를 통해 구매를 복원할 수 있습니다.</li>
+<li>환불은 Google Play 환불 정책에 따라 처리됩니다.</li>
+<li>구매 관련 문제가 있으면 <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>으로 문의해 주세요.</li>
+</ul>
+<h2>4. 면책 조항</h2>
+<ul>
+<li>본 앱은 "있는 그대로" 제공되며, 연결의 가용성, 속도, 안정성 또는 특정 목적에의 적합성에 대해 명시적이거나 묵시적인 어떠한 보증도 하지 않습니다.</li>
+<li>본 앱은 귀하가 구성한 제3자 서버를 통제하지 않으며, 해당 서버의 보안, 콘텐츠 또는 개인정보 처리 관행에 대해 책임지지 않습니다.</li>
+<li>법이 허용하는 최대 범위 내에서, 개발자는 본 앱의 사용 또는 사용 불능으로 인해 발생하는 직접적 또는 간접적 손해(데이터 손실, 영업 중단 등 포함)에 대해 책임지지 않습니다.</li>
+<li>GEO 라우팅 데이터는 실행 시 제3자 소스에서 다운로드되며, 그 정확성과 적시성은 데이터 소스 제공자가 책임집니다.</li>
+</ul>
+<h2>5. 지적 재산권 및 오픈소스 구성요소</h2>
+<p>본 앱은 여러 오픈소스 구성요소(Xray-core 등)를 사용합니다. 저작권 및 라이선스 정보는 앱 내 "설정 → 기타 → 오픈소스 라이선스" 페이지에서 확인할 수 있습니다. 각 구성요소는 해당 라이선스 조건에 따라 배포됩니다.</p>
+<h2>6. 약관의 변경</h2>
+<p>당사는 수시로 본 약관을 개정할 수 있습니다. 개정된 버전은 본 페이지에 게시되고 시행일이 갱신됩니다. 변경 후에도 본 앱을 계속 사용하면 개정된 조항에 동의한 것으로 간주됩니다. 동의하지 않는 경우 사용을 중단하고 본 앱을 삭제해 주세요.</p>
+<h2>7. 문의</h2>
+<p>본 약관에 대한 문의 사항은 <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>으로 이메일을 보내 주세요.</p>`
+    },
+    fr: {
+      title: 'Conditions d’utilisation',
+      updated: 'Date d’effet : 10 décembre 2026',
+      otherLabel: 'Politique de confidentialité',
+      otherHref: 'privacy.html',
+      html: `
+<p>Bienvenue sur Volant VPN (l’« Application »). Veuillez lire attentivement les présentes conditions avant toute utilisation. En installant ou en utilisant l’Application, vous acceptez les conditions suivantes.</p>
+<h2>1. Nature du service</h2>
+<p>L’Application est un <strong>outil client VPN / proxy local fonctionnant sur votre appareil</strong>, basé sur le cœur open source Xray pour le transfert du trafic. L’Application <strong>ne fournit aucun serveur proxy, nœud ni service d’accès au réseau</strong> : tous les nœuds, URL d’abonnement et les serveurs associés sont obtenus, configurés et détenus par vous. L’Application n’est affiliée à aucun fournisseur tiers de services proxy et n’entretient aucun partenariat avec eux.</p>
+<h2>2. Responsabilités de l’utilisateur</h2>
+<ul>
+<li>Vous devez disposer d’un droit d’utilisation légal des nœuds et abonnements que vous configurez, et respecter l’ensemble des lois et réglementations applicables dans votre région et dans celle du serveur.</li>
+<li>Vous ne devez pas utiliser l’Application à des fins illégales, y compris, sans s’y limiter, la violation des droits d’autrui, la diffusion de contenus illicites ou le contournement de mesures de gestion du réseau imposées conformément à la loi.</li>
+<li>Vous assumez seul l’entière responsabilité des conséquences découlant des nœuds, du contenu des abonnements ou des activités réseau que vous configurez.</li>
+</ul>
+<h2>3. Achats et remboursements</h2>
+<ul>
+<li>Le déverrouillage Pro est un <strong>achat intégré unique et non consommable</strong> (identifiant du produit : pro_unlock).</li>
+<li>Les paiements sont entièrement traités par <strong>Google Play Billing</strong> ; nous ne recevons ni ne stockons vos informations de paiement.</li>
+<li>Votre historique d’achat est lié à votre compte Google et peut être restauré via Google Play après la réinstallation de l’Application.</li>
+<li>Les remboursements sont traités conformément à la politique de remboursement de Google Play.</li>
+<li>Pour tout problème lié à un achat, contactez <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</li>
+</ul>
+<h2>4. Clause de non-responsabilité</h2>
+<ul>
+<li>L’Application est fournie « en l’état », sans aucune garantie expresse ou implicite quant à la disponibilité, la vitesse, la stabilité ou l’adéquation à un usage particulier.</li>
+<li>L’Application ne contrôle pas les serveurs tiers que vous configurez et n’est pas responsable de leur sécurité, de leur contenu ou de leurs pratiques en matière de confidentialité.</li>
+<li>Dans toute la mesure permise par la loi, les développeurs ne sauraient être tenus responsables des dommages directs ou indirects (y compris la perte de données ou l’interruption d’activité) résultant de l’utilisation ou de l’impossibilité d’utiliser l’Application.</li>
+<li>Les données de routage GEO sont téléchargées au moment de l’exécution depuis des sources tierces ; leur exactitude et leur actualité relèvent de la responsabilité de ces sources.</li>
+</ul>
+<h2>5. Propriété intellectuelle et composants open source</h2>
+<p>L’Application intègre plusieurs composants open source (dont Xray-core). Les informations de droit d’auteur et de licence sont disponibles dans l’Application sous « Paramètres → Autres → Licences open source ». Chaque composant est distribué selon ses propres conditions de licence.</p>
+<h2>6. Modification des conditions</h2>
+<p>Nous pouvons réviser les présentes conditions de temps à autre. La version révisée sera publiée sur cette page avec une date d’effet mise à jour. La poursuite de l’utilisation de l’Application après modification vaut acceptation des conditions révisées ; si vous n’êtes pas d’accord, veuillez cesser d’utiliser l’Application et la désinstaller.</p>
+<h2>7. Contact</h2>
+<p>Pour toute question concernant les présentes conditions, écrivez à : <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>`
+    },
+    de: {
+      title: 'Nutzungsbedingungen',
+      updated: 'Gültig ab: 10. Dezember 2026',
+      otherLabel: 'Datenschutzerklärung',
+      otherHref: 'privacy.html',
+      html: `
+<p>Willkommen bei Volant VPN (die „App“). Bitte lesen Sie diese Bedingungen vor der Nutzung sorgfältig durch. Mit der Installation oder Nutzung der App stimmen Sie den folgenden Bedingungen zu.</p>
+<h2>1. Art des Dienstes</h2>
+<p>Die App ist ein <strong>lokales VPN-/Proxy-Client-Werkzeug, das auf Ihrem Gerät läuft</strong> und den Datenverkehr auf Basis des Open-Source-Xray-Kerns weiterleitet. Die App <strong>stellt keine Proxy-Server, Knoten oder Netzwerkzugangsdienste bereit</strong>: Alle Knoten, Abonnement-URLs und die dahinterliegenden Server werden von Ihnen selbst bezogen, konfiguriert und genutzt. Die App steht in keiner Zugehörigkeits- oder Kooperationsbeziehung zu Drittanbietern von Proxy-Diensten.</p>
+<h2>2. Pflichten der Nutzer</h2>
+<ul>
+<li>Sie müssen ein rechtmäßiges Nutzungsrecht an den von Ihnen konfigurierten Knoten und Abonnements besitzen und alle geltenden Gesetze und Vorschriften in Ihrer Region sowie in der Region des Servers einhalten.</li>
+<li>Sie dürfen die App nicht für rechtswidrige Aktivitäten nutzen, einschließlich, aber nicht beschränkt auf die Verletzung fremder Rechte, die Verbreitung illegaler Inhalte oder die Umgehung rechtmäßig angeordneter Netzwerkkontrollen.</li>
+<li>Für sämtliche Folgen, die sich aus den von Ihnen konfigurierten Knoten, Abonnementinhalten oder Netzwerkaktivitäten ergeben, tragen Sie allein die Verantwortung.</li>
+</ul>
+<h2>3. Käufe und Erstattungen</h2>
+<ul>
+<li>Die Pro-Freischaltung ist ein <strong>einmaliger, nicht verbrauchbarer In-App-Kauf</strong> (Produkt-ID: pro_unlock).</li>
+<li>Zahlungen werden vollständig über <strong>Google Play Billing</strong> abgewickelt; wir erhalten oder speichern Ihre Zahlungsinformationen nicht.</li>
+<li>Ihr Kaufdatensatz ist mit Ihrem Google-Konto verknüpft und kann nach einer Neuinstallation der App über Google Play wiederhergestellt werden.</li>
+<li>Erstattungen erfolgen gemäß der Erstattungsrichtlinie von Google Play.</li>
+<li>Bei Problemen mit Käufen wenden Sie sich an <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</li>
+</ul>
+<h2>4. Haftungsausschluss</h2>
+<ul>
+<li>Die App wird „wie besehen“ bereitgestellt, ohne ausdrückliche oder stillschweigende Gewährleistung für Verfügbarkeit, Geschwindigkeit, Stabilität oder Eignung für einen bestimmten Zweck.</li>
+<li>Die App kontrolliert die von Ihnen konfigurierten Drittanbieter-Server nicht und haftet nicht für deren Sicherheit, Inhalte oder Datenschutzpraktiken.</li>
+<li>Soweit gesetzlich zulässig, haften die Entwickler nicht für direkte oder indirekte Schäden (einschließlich Datenverlust oder Geschäftsunterbrechung), die aus der Nutzung oder der Unmöglichkeit der Nutzung der App entstehen.</li>
+<li>GEO-Routing-Daten werden zur Laufzeit aus Quellen Dritter heruntergeladen; für deren Richtigkeit und Aktualität sind die jeweiligen Quellen verantwortlich.</li>
+</ul>
+<h2>5. Geistiges Eigentum und Open-Source-Komponenten</h2>
+<p>Die App verwendet mehrere Open-Source-Komponenten (darunter Xray-core). Urheberrechts- und Lizenzinformationen finden Sie in der App unter „Einstellungen → Sonstiges → Open-Source-Lizenzen“. Jede Komponente wird unter ihren eigenen Lizenzbedingungen vertrieben.</p>
+<h2>6. Änderungen dieser Bedingungen</h2>
+<p>Wir können diese Bedingungen von Zeit zu Zeit überarbeiten. Die überarbeitete Fassung wird auf dieser Seite mit aktualisiertem Gültigkeitsdatum veröffentlicht. Die weitere Nutzung der App nach Änderungen gilt als Zustimmung zu den überarbeiteten Bedingungen; wenn Sie nicht einverstanden sind, stellen Sie die Nutzung bitte ein und deinstallieren Sie die App.</p>
+<h2>7. Kontakt</h2>
+<p>Bei Fragen zu diesen Bedingungen schreiben Sie an: <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>`
+    },
+    it: {
+      title: 'Termini di servizio',
+      updated: 'Data di efficacia: 10 dicembre 2026',
+      otherLabel: 'Informativa sulla privacy',
+      otherHref: 'privacy.html',
+      html: `
+<p>Benvenuto in Volant VPN (l’«App»). Leggi attentamente i presenti termini prima dell’uso. Installando o utilizzando l’App accetti i seguenti termini.</p>
+<h2>1. Natura del servizio</h2>
+<p>L’App è uno <strong>strumento client VPN / proxy locale eseguito sul tuo dispositivo</strong>, basato sul core open source Xray per l’inoltro del traffico. L’App <strong>non fornisce alcun server proxy, nodo o servizio di accesso alla rete</strong>: tutti i nodi, gli URL di abbonamento e i server sottostanti sono ottenuti, configurati e posseduti da te. L’App non è affiliata né collabora con alcun fornitore terzo di servizi proxy.</p>
+<h2>2. Responsabilità dell’utente</h2>
+<ul>
+<li>Devi disporre di un diritto d’uso legittimo sui nodi e sugli abbonamenti che configuri e rispettare tutte le leggi e i regolamenti applicabili nella tua regione e in quella del server.</li>
+<li>Non devi utilizzare l’App per attività illecite, incluse, a titolo esemplificativo, la violazione dei diritti altrui, la diffusione di contenuti illegali o l’aggiramento di misure di gestione della rete imposte per legge.</li>
+<li>Sei l’unico responsabile di tutte le conseguenze derivanti dai nodi, dai contenuti degli abbonamenti o dalle attività di rete che configuri.</li>
+</ul>
+<h2>3. Acquisti e rimborsi</h2>
+<ul>
+<li>Lo sblocco Pro è un <strong>acquisto in-app una tantum non consumabile</strong> (ID prodotto: pro_unlock).</li>
+<li>I pagamenti sono gestiti interamente da <strong>Google Play Billing</strong>; non riceviamo né memorizziamo le tue informazioni di pagamento.</li>
+<li>La registrazione dell’acquisto è associata al tuo account Google e può essere ripristinata tramite Google Play dopo la reinstallazione dell’App.</li>
+<li>I rimborsi sono gestiti secondo la politica di rimborso di Google Play.</li>
+<li>Per problemi relativi agli acquisti, contatta <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</li>
+</ul>
+<h2>4. Esclusione di responsabilità</h2>
+<ul>
+<li>L’App è fornita «così com’è», senza alcuna garanzia espressa o implicita su disponibilità, velocità, stabilità o idoneità a uno scopo particolare.</li>
+<li>L’App non controlla i server di terze parti che configuri e non è responsabile della loro sicurezza, dei contenuti o delle pratiche sulla privacy.</li>
+<li>Nella misura massima consentita dalla legge, gli sviluppatori non sono responsabili di danni diretti o indiretti (inclusi perdita di dati o interruzione dell’attività) derivanti dall’uso o dall’impossibilità di usare l’App.</li>
+<li>I dati di routing GEO vengono scaricati a runtime da fonti di terze parti; la loro accuratezza e tempestività sono responsabilità di tali fonti.</li>
+</ul>
+<h2>5. Proprietà intellettuale e componenti open source</h2>
+<p>L’App incorpora diversi componenti open source (tra cui Xray-core). Le informazioni su copyright e licenze sono disponibili nell’App in «Impostazioni → Altro → Licenze open source». Ciascun componente è distribuito secondo i propri termini di licenza.</p>
+<h2>6. Modifiche ai termini</h2>
+<p>Potremmo rivedere i presenti termini di volta in volta. La versione revisionata sarà pubblicata su questa pagina con una data di efficacia aggiornata. L’uso continuato dell’App dopo le modifiche costituisce accettazione dei termini revisionati; se non sei d’accordo, interrompi l’uso e disinstalla l’App.</p>
+<h2>7. Contatti</h2>
+<p>Per domande sui presenti termini, scrivi a: <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>`
+    },
+    es: {
+      title: 'Términos de servicio',
+      updated: 'Fecha de vigencia: 10 de diciembre de 2026',
+      otherLabel: 'Política de privacidad',
+      otherHref: 'privacy.html',
+      html: `
+<p>Bienvenido a Volant VPN (la «Aplicación»). Lee atentamente estos términos antes de usarla. Al instalar o utilizar la Aplicación, aceptas los siguientes términos.</p>
+<h2>1. Naturaleza del servicio</h2>
+<p>La Aplicación es una <strong>herramienta cliente de VPN / proxy local que se ejecuta en tu dispositivo</strong>, basada en el núcleo de código abierto Xray para reenviar el tráfico. La Aplicación <strong>no proporciona servidores proxy, nodos ni servicios de acceso a la red</strong>: todos los nodos, las URL de suscripción y los servidores que hay detrás de ellos son obtenidos, configurados y de tu propiedad. La Aplicación no está afiliada ni colabora con ningún proveedor externo de servicios proxy.</p>
+<h2>2. Responsabilidades del usuario</h2>
+<ul>
+<li>Debes tener un derecho de uso legítimo sobre los nodos y las suscripciones que configures, y cumplir todas las leyes y normativas aplicables en tu región y en la del servidor.</li>
+<li>No debes utilizar la Aplicación para actividades ilícitas, incluidas, entre otras, la vulneración de derechos de terceros, la difusión de contenido ilegal o la elusión de medidas de gestión de red impuestas legalmente.</li>
+<li>Eres el único responsable de todas las consecuencias derivadas de los nodos, el contenido de las suscripciones o las actividades de red que configures.</li>
+</ul>
+<h2>3. Compras y reembolsos</h2>
+<ul>
+<li>El desbloqueo Pro es una <strong>compra única dentro de la aplicación, no consumible</strong> (ID del producto: pro_unlock).</li>
+<li>Los pagos son procesados íntegramente por <strong>Google Play Billing</strong>; no recibimos ni almacenamos tu información de pago.</li>
+<li>Tu registro de compra está vinculado a tu cuenta de Google y puede restaurarse a través de Google Play tras reinstalar la Aplicación.</li>
+<li>Los reembolsos se gestionan conforme a la política de reembolsos de Google Play.</li>
+<li>Para cualquier problema con las compras, contacta con <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</li>
+</ul>
+<h2>4. Descargo de responsabilidad</h2>
+<ul>
+<li>La Aplicación se proporciona «tal cual», sin ninguna garantía expresa o implícita sobre disponibilidad, velocidad, estabilidad o idoneidad para un fin determinado.</li>
+<li>La Aplicación no controla los servidores de terceros que configures y no es responsable de su seguridad, contenido o prácticas de privacidad.</li>
+<li>En la máxima medida permitida por la ley, los desarrolladores no serán responsables de ningún daño directo o indirecto (incluida la pérdida de datos o la interrupción del negocio) derivado del uso o la imposibilidad de uso de la Aplicación.</li>
+<li>Los datos de enrutamiento GEO se descargan en tiempo de ejecución desde fuentes de terceros; su exactitud y actualidad son responsabilidad de dichas fuentes.</li>
+</ul>
+<h2>5. Propiedad intelectual y componentes de código abierto</h2>
+<p>La Aplicación incorpora varios componentes de código abierto (incluido Xray-core). La información de derechos de autor y licencias está disponible en la Aplicación en «Ajustes → Otros → Licencias de código abierto». Cada componente se distribuye bajo sus propios términos de licencia.</p>
+<h2>6. Cambios en los términos</h2>
+<p>Podemos revisar estos términos ocasionalmente. La versión revisada se publicará en esta página con una fecha de vigencia actualizada. El uso continuado de la Aplicación tras los cambios constituye la aceptación de los términos revisados; si no estás de acuerdo, deja de usarla y desinstala la Aplicación.</p>
+<h2>7. Contacto</h2>
+<p>Para preguntas sobre estos términos, escribe a: <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>`
+    },
+    pt: {
+      title: 'Termos de Serviço',
+      updated: 'Data de vigência: 10 de dezembro de 2026',
+      otherLabel: 'Política de Privacidade',
+      otherHref: 'privacy.html',
+      html: `
+<p>Bem-vindo ao Volant VPN (o "Aplicativo"). Leia atentamente estes termos antes de usar. Ao instalar ou usar o Aplicativo, você concorda com os seguintes termos.</p>
+<h2>1. Natureza do serviço</h2>
+<p>O Aplicativo é uma <strong>ferramenta cliente de VPN / proxy local executada no seu dispositivo</strong>, baseada no núcleo de código aberto Xray para encaminhar o tráfego. O Aplicativo <strong>não fornece servidores proxy, nós ou serviços de acesso à rede</strong>: todos os nós, URLs de assinatura e os servidores por trás deles são obtidos, configurados e de sua propriedade. O Aplicativo não é afiliado nem possui parceria com qualquer provedor terceirizado de serviços de proxy.</p>
+<h2>2. Responsabilidades do usuário</h2>
+<ul>
+<li>Você deve ter o direito legal de uso dos nós e das assinaturas que configurar e cumprir todas as leis e regulamentos aplicáveis na sua região e na região do servidor.</li>
+<li>Você não deve usar o Aplicativo para atividades ilícitas, incluindo, entre outras, a violação de direitos de terceiros, a distribuição de conteúdo ilegal ou a evasão de medidas de gerenciamento de rede impostas legalmente.</li>
+<li>Você é o único responsável por todas as consequências decorrentes dos nós, do conteúdo das assinaturas ou das atividades de rede que configurar.</li>
+</ul>
+<h2>3. Compras e reembolsos</h2>
+<ul>
+<li>O desbloqueio Pro é uma <strong>compra única no aplicativo, não consumível</strong> (ID do produto: pro_unlock).</li>
+<li>Os pagamentos são processados integralmente pelo <strong>Google Play Billing</strong>; não recebemos nem armazenamos suas informações de pagamento.</li>
+<li>Seu registro de compra está vinculado à sua conta Google e pode ser restaurado pelo Google Play após reinstalar o Aplicativo.</li>
+<li>Os reembolsos são tratados de acordo com a política de reembolso do Google Play.</li>
+<li>Em caso de problemas com compras, entre em contato com <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</li>
+</ul>
+<h2>4. Isenção de responsabilidade</h2>
+<ul>
+<li>O Aplicativo é fornecido "como está", sem qualquer garantia expressa ou implícita de disponibilidade, velocidade, estabilidade ou adequação a uma finalidade específica.</li>
+<li>O Aplicativo não controla os servidores de terceiros que você configurar e não é responsável por sua segurança, conteúdo ou práticas de privacidade.</li>
+<li>Na máxima extensão permitida por lei, os desenvolvedores não serão responsáveis por quaisquer danos diretos ou indiretos (incluindo perda de dados ou interrupção de negócios) decorrentes do uso ou da impossibilidade de uso do Aplicativo.</li>
+<li>Os dados de roteamento GEO são baixados em tempo de execução de fontes de terceiros; sua precisão e atualidade são de responsabilidade dessas fontes.</li>
+</ul>
+<h2>5. Propriedade intelectual e componentes de código aberto</h2>
+<p>O Aplicativo incorpora vários componentes de código aberto (incluindo Xray-core). As informações de direitos autorais e licenças estão disponíveis no Aplicativo em "Configurações → Outros → Licenças de código aberto". Cada componente é distribuído sob seus próprios termos de licença.</p>
+<h2>6. Alterações destes termos</h2>
+<p>Podemos revisar estes termos periodicamente. A versão revisada será publicada nesta página com uma data de vigência atualizada. O uso continuado do Aplicativo após as alterações constitui aceitação dos termos revisados; se você não concordar, pare de usar e desinstale o Aplicativo.</p>
+<h2>7. Contato</h2>
+<p>Para dúvidas sobre estes termos, envie um e-mail para: <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>`
+    },
+    ru: {
+      title: 'Условия использования',
+      updated: 'Дата вступления в силу: 10 декабря 2026 г.',
+      otherLabel: 'Политика конфиденциальности',
+      otherHref: 'privacy.html',
+      html: `
+<p>Добро пожаловать в Volant VPN («Приложение»). Внимательно прочитайте настоящие условия перед использованием. Устанавливая или используя Приложение, вы соглашаетесь со следующими условиями.</p>
+<h2>1. Характер сервиса</h2>
+<p>Приложение — это <strong>локальный VPN/прокси-клиент, работающий на вашем устройстве</strong>, который перенаправляет трафик на основе открытого ядра Xray. Приложение <strong>не предоставляет прокси-серверы, узлы или услуги доступа к сети</strong>: все узлы, URL-адреса подписок и стоящие за ними серверы вы получаете, настраиваете и используете самостоятельно. Приложение не связано и не сотрудничает ни с одним сторонним поставщиком прокси-услуг.</p>
+<h2>2. Ответственность пользователя</h2>
+<ul>
+<li>Вы должны обладать законным правом использования настраиваемых вами узлов и подписок, а также соблюдать все применимые законы и правила в вашем регионе и в регионе сервера.</li>
+<li>Запрещается использовать Приложение для любой противоправной деятельности, включая, помимо прочего, нарушение прав других лиц, распространение незаконной информации или обход установленных законом мер сетевого контроля.</li>
+<li>Вы несёте полную ответственность за все последствия, вызванные настроенными вами узлами, содержимым подписок или сетевой активностью.</li>
+</ul>
+<h2>3. Покупки и возвраты</h2>
+<ul>
+<li>Разблокировка Pro — это <strong>разовая нерасходуемая покупка в приложении</strong> (идентификатор товара: pro_unlock).</li>
+<li>Платежи полностью обрабатываются <strong>Google Play Billing</strong>; мы не получаем и не храним вашу платёжную информацию.</li>
+<li>Запись о покупке привязана к вашему аккаунту Google и может быть восстановлена через Google Play после переустановки Приложения.</li>
+<li>Возврат средств осуществляется в соответствии с политикой возвратов Google Play.</li>
+<li>По вопросам покупок обращайтесь на <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</li>
+</ul>
+<h2>4. Отказ от ответственности</h2>
+<ul>
+<li>Приложение предоставляется «как есть», без каких-либо явных или подразумеваемых гарантий доступности, скорости, стабильности или пригодности для конкретной цели.</li>
+<li>Приложение не контролирует настраиваемые вами сторонние серверы и не отвечает за их безопасность, содержимое или политику конфиденциальности.</li>
+<li>В максимальной степени, разрешённой законом, разработчики не несут ответственности за любые прямые или косвенные убытки (включая потерю данных или прерывание бизнеса), возникшие в результате использования или невозможности использования Приложения.</li>
+<li>Данные маршрутизации GEO загружаются во время выполнения из сторонних источников; за их точность и актуальность отвечают эти источники.</li>
+</ul>
+<h2>5. Интеллектуальная собственность и компоненты с открытым кодом</h2>
+<p>Приложение использует несколько компонентов с открытым исходным кодом (включая Xray-core). Информацию об авторских правах и лицензиях см. в Приложении: «Настройки → Прочее → Лицензии открытого ПО». Каждый компонент распространяется на условиях собственной лицензии.</p>
+<h2>6. Изменение условий</h2>
+<p>Мы можем время от времени пересматривать настоящие условия. Обновлённая версия публикуется на этой странице с новой датой вступления в силу. Продолжение использования Приложения после изменений означает согласие с обновлёнными условиями; если вы не согласны, прекратите использование и удалите Приложение.</p>
+<h2>7. Контакты</h2>
+<p>По вопросам, касающимся настоящих условий, пишите на: <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>`
+    },
+    vi: {
+      title: 'Điều khoản dịch vụ',
+      updated: 'Ngày hiệu lực: 10 tháng 12 năm 2026',
+      otherLabel: 'Chính sách bảo mật',
+      otherHref: 'privacy.html',
+      html: `
+<p>Chào mừng bạn đến với Volant VPN ("Ứng dụng"). Vui lòng đọc kỹ các điều khoản này trước khi sử dụng. Bằng việc cài đặt hoặc sử dụng Ứng dụng, bạn đồng ý với các điều khoản sau.</p>
+<h2>1. Bản chất dịch vụ</h2>
+<p>Ứng dụng là một <strong>công cụ máy khách VPN / proxy cục bộ chạy trên thiết bị của bạn</strong>, dựa trên lõi mã nguồn mở Xray để chuyển tiếp lưu lượng. Ứng dụng <strong>không cung cấp bất kỳ máy chủ proxy, nút hoặc dịch vụ truy cập mạng nào</strong>: tất cả các nút, URL đăng ký và các máy chủ phía sau đều do bạn tự lấy, cấu hình và có quyền sử dụng. Ứng dụng không trực thuộc hay hợp tác với bất kỳ nhà cung cấp dịch vụ proxy bên thứ ba nào.</p>
+<h2>2. Trách nhiệm của người dùng</h2>
+<ul>
+<li>Bạn phải có quyền sử dụng hợp pháp đối với các nút và đăng ký mà bạn cấu hình, đồng thời tuân thủ mọi luật và quy định hiện hành tại khu vực của bạn và khu vực của máy chủ.</li>
+<li>Bạn không được sử dụng Ứng dụng cho bất kỳ hoạt động vi phạm pháp luật nào, bao gồm nhưng không giới hạn ở việc xâm phạm quyền của người khác, phát tán thông tin trái pháp luật hoặc né tránh các biện pháp quản lý mạng được áp dụng theo pháp luật.</li>
+<li>Bạn tự chịu mọi hậu quả phát sinh từ các nút, nội dung đăng ký hoặc hoạt động mạng do bạn cấu hình.</li>
+</ul>
+<h2>3. Mua hàng và hoàn tiền</h2>
+<ul>
+<li>Mở khóa Pro là <strong>giao dịch mua một lần trong ứng dụng, không tiêu hao</strong> (ID sản phẩm: pro_unlock).</li>
+<li>Thanh toán được xử lý hoàn toàn bởi <strong>Google Play Billing</strong>; chúng tôi không nhận hoặc lưu trữ thông tin thanh toán của bạn.</li>
+<li>Bản ghi mua hàng được gắn với tài khoản Google của bạn và có thể khôi phục qua Google Play sau khi cài đặt lại Ứng dụng.</li>
+<li>Việc hoàn tiền được xử lý theo chính sách hoàn tiền của Google Play.</li>
+<li>Nếu có vấn đề về mua hàng, hãy liên hệ <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</li>
+</ul>
+<h2>4. Tuyên bố miễn trừ trách nhiệm</h2>
+<ul>
+<li>Ứng dụng được cung cấp "nguyên trạng", không có bất kỳ bảo đảm rõ ràng hay ngụ ý nào về tính khả dụng, tốc độ, độ ổn định hoặc sự phù hợp cho một mục đích cụ thể.</li>
+<li>Ứng dụng không kiểm soát các máy chủ bên thứ ba do bạn cấu hình và không chịu trách nhiệm về tính bảo mật, nội dung hoặc chính sách quyền riêng tư của chúng.</li>
+<li>Trong phạm vi tối đa được pháp luật cho phép, các nhà phát triển không chịu trách nhiệm về bất kỳ thiệt hại trực tiếp hoặc gián tiếp nào (bao gồm mất dữ liệu, gián đoạn kinh doanh) phát sinh từ việc sử dụng hoặc không thể sử dụng Ứng dụng.</li>
+<li>Dữ liệu định tuyến GEO được tải xuống khi chạy từ các nguồn bên thứ ba; độ chính xác và tính kịp thời của dữ liệu do các nguồn đó chịu trách nhiệm.</li>
+</ul>
+<h2>5. Sở hữu trí tuệ và thành phần mã nguồn mở</h2>
+<p>Ứng dụng sử dụng nhiều thành phần mã nguồn mở (bao gồm Xray-core). Thông tin bản quyền và giấy phép có trong Ứng dụng tại "Cài đặt → Khác → Giấy phép mã nguồn mở". Mỗi thành phần được phân phối theo các điều khoản giấy phép riêng.</p>
+<h2>6. Cập nhật điều khoản</h2>
+<p>Chúng tôi có thể sửa đổi các điều khoản này theo thời gian. Phiên bản sửa đổi sẽ được công bố trên trang này kèm ngày hiệu lực cập nhật. Việc tiếp tục sử dụng Ứng dụng sau khi thay đổi đồng nghĩa với việc chấp nhận các điều khoản đã sửa đổi; nếu không đồng ý, vui lòng ngừng sử dụng và gỡ cài đặt Ứng dụng.</p>
+<h2>7. Liên hệ</h2>
+<p>Nếu có thắc mắc về các điều khoản này, vui lòng gửi email tới: <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>`
+    },
+    ar: {
+      title: 'شروط الخدمة',
+      updated: 'تاريخ السريان: 10 ديسمبر 2026',
+      otherLabel: 'سياسة الخصوصية',
+      otherHref: 'privacy.html',
+      dir: 'rtl',
+      html: `
+<p>مرحبًا بك في Volant VPN («التطبيق»). يُرجى قراءة هذه الشروط بعناية قبل الاستخدام. بتثبيت التطبيق أو استخدامه فإنك توافق على الشروط التالية.</p>
+<h2>1. طبيعة الخدمة</h2>
+<p>التطبيق هو <strong>أداة عميل VPN / بروكسي محلية تعمل على جهازك</strong>، وتعتمد على نواة Xray مفتوحة المصدر لإعادة توجيه حركة البيانات. التطبيق <strong>لا يوفر أي خوادم بروكسي أو عقد أو خدمات وصول إلى الشبكة</strong>: جميع العقد وروابط الاشتراكات والخوادم الكامنة وراءها تحصل عليها وتضبطها وتملك حق استخدامها بنفسك. التطبيق غير تابع لأي مزود خدمة بروكسي خارجي ولا تربطه به أي شراكة.</p>
+<h2>2. مسؤوليات المستخدم</h2>
+<ul>
+<li>يجب أن يكون لديك حق استخدام قانوني للعقد والاشتراكات التي تضبطها، وأن تلتزم بجميع القوانين واللوائح المعمول بها في منطقتك وفي منطقة الخادم.</li>
+<li>يجب ألا تستخدم التطبيق في أي نشاط غير قانوني، بما في ذلك على سبيل المثال لا الحصر انتهاك حقوق الآخرين أو نشر معلومات غير قانونية أو التحايل على تدابير إدارة الشبكة المفروضة وفقًا للقانون.</li>
+<li>تتحمل وحدك جميع العواقب الناتجة عن العقد أو محتوى الاشتراكات أو أنشطة الشبكة التي تضبطها.</li>
+</ul>
+<h2>3. الشراء والاسترداد</h2>
+<ul>
+<li>فتح نسخة Pro هو <strong>عملية شراء واحدة داخل التطبيق غير قابلة للاستهلاك</strong> (معرّف المنتج: pro_unlock).</li>
+<li>تتم معالجة المدفوعات بالكامل بواسطة <strong>Google Play Billing</strong>؛ ونحن لا نستلم معلومات الدفع الخاصة بك ولا نخزنها.</li>
+<li>سجل الشراء مرتبط بحسابك على Google ويمكن استعادته عبر Google Play بعد إعادة تثبيت التطبيق.</li>
+<li>تتم معالجة عمليات الاسترداد وفقًا لسياسة الاسترداد الخاصة بـ Google Play.</li>
+<li>لأي مشكلات تتعلق بالشراء، تواصل عبر <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</li>
+</ul>
+<h2>4. إخلاء المسؤولية</h2>
+<ul>
+<li>يُقدَّم التطبيق «كما هو»، دون أي ضمان صريح أو ضمني بشأن التوفر أو السرعة أو الاستقرار أو الملاءمة لغرض معين.</li>
+<li>لا يتحكم التطبيق في خوادم الأطراف الخارجية التي تضبطها، ولا يتحمل المسؤولية عن أمنها أو محتواها أو ممارسات الخصوصية لديها.</li>
+<li>إلى أقصى حد يسمح به القانون، لا يتحمل المطورون المسؤولية عن أي أضرار مباشرة أو غير مباشرة (بما في ذلك فقدان البيانات أو انقطاع الأعمال) ناتجة عن استخدام التطبيق أو تعذر استخدامه.</li>
+<li>تُنزَّل بيانات التوجيه GEO أثناء التشغيل من مصادر خارجية؛ وتقع مسؤولية دقتها وحداثتها على عاتق تلك المصادر.</li>
+</ul>
+<h2>5. الملكية الفكرية والمكونات مفتوحة المصدر</h2>
+<p>يستخدم التطبيق عدة مكونات مفتوحة المصدر (بما فيها Xray-core). تتوفر معلومات حقوق النشر والتراخيص داخل التطبيق في «الإعدادات → أخرى → تراخيص المصادر المفتوحة». يُوزَّع كل مكوّن وفقًا لشروط ترخيصه الخاص.</p>
+<h2>6. تحديث الشروط</h2>
+<p>قد نراجع هذه الشروط من وقت لآخر. ستُنشر النسخة المعدّلة على هذه الصفحة مع تاريخ سريان محدّث. ويُعد استمرارك في استخدام التطبيق بعد التغيير قبولًا للشروط المعدّلة؛ وإذا لم توافق، فيُرجى التوقف عن الاستخدام وإلغاء تثبيت التطبيق.</p>
+<h2>7. التواصل معنا</h2>
+<p>لأي استفسارات حول هذه الشروط، راسلنا على: <a href="mailto:support@joywickapps.com">support@joywickapps.com</a>.</p>`
+    },
+  };
+
+  // 归一化语言码：zh-CN/zh-Hans → zh，zh-TW/HK/MO/Hant → zh-TW，其余去地区码后查字典
+  function normalize(raw) {
+    if (!raw) return null;
+    var lower = String(raw).replace('_', '-').toLowerCase();
+    if (lower.indexOf('zh') === 0) {
+      return /tw|hk|mo|hant/.test(lower) ? 'zh-TW' : 'zh';
+    }
+    var base = lower.split('-')[0];
+    return I18N[base] ? base : null;
+  }
+
+  // 优先级：URL 参数 > localStorage 记忆 > 默认英语
+  function detect() {
+    var m = /[?&]lang=([^&]+)/.exec(location.search);
+    var fromUrl = m ? normalize(decodeURIComponent(m[1])) : null;
+    if (fromUrl) return fromUrl;
+    try {
+      var saved = normalize(localStorage.getItem(KEY));
+      if (saved) return saved;
+    } catch (e) {}
+    return 'en';
+  }
+
+  // 显式主题参数：跨页链接保留，保证 app 内主题不丢
+  var themeM = /[?&]theme=(dark|light)/.exec(location.search);
+  var themeQs = themeM ? '&theme=' + themeM[1] : '';
+  var current = detect();
+
+  function render() {
+    var d = I18N[current];
+    document.documentElement.lang = current;
+    document.documentElement.dir = d.dir || 'ltr';
+    document.title = d.title + ' · Volant VPN';
+    document.getElementById('brand-doc').textContent = d.title;
+    document.getElementById('content').innerHTML =
+      '<h1>' + d.title + '</h1><p class="updated">' + d.updated + '</p>' + d.html;
+    document.getElementById('foot').innerHTML =
+      '© 2026 Volant VPN · <a href="' + d.otherHref + '?lang=' +
+      encodeURIComponent(current) + themeQs + '">' + d.otherLabel + '</a>';
+  }
+  render();
+})();
+</script>
+</body>
+</html>
